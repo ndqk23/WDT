@@ -1,0 +1,61 @@
+{
+  "head": {
+    "text": "LOAD write does not acknowledge a pending timeout"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p.............."
+    },
+    [
+      "Reload",
+      {
+        "name": "w_ld_strobe",
+        "wave": "0.10..........."
+      },
+      {
+        "name": "o_cnt_val",
+        "wave": "========.......",
+        "data": [
+          "3",
+          "2",
+          "1",
+          "4",
+          "3",
+          "2",
+          "1",
+          "0"
+        ]
+      }
+    ],
+    [
+      "Pending cause",
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "1.............."
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "1.............."
+      },
+      {
+        "name": "o_wdt_int",
+        "wave": "1.............."
+      }
+    ],
+    [
+      "Reset",
+      {
+        "name": "o_rst_set",
+        "wave": "0......10......"
+      },
+      {
+        "name": "o_wdt_rst",
+        "wave": "0.......1.0...."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The LOAD write in cycle 1 restarts the interval, but raw and pending stay 1. The next expiration, in cycle 7, therefore requests a reset without a new interrupt edge. Only W1C of wd_irq_raw.timeout acknowledges the first timeout."
+  }
+}

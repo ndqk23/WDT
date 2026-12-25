@@ -1,0 +1,102 @@
+{
+  "name": "m03_counter_diagram",
+  "frame": "m_vlsit_wdt_counter",
+  "blocks": [
+    {
+      "key": "ctl",
+      "line1": "Counter control",
+      "line2": "i_wdt_en, i_halt, i_cnt_stop",
+      "block_type": "port"
+    },
+    {
+      "key": "ev",
+      "line1": "Reload events",
+      "line2": "i_ld_write, i_service",
+      "block_type": "port"
+    },
+    {
+      "key": "ld",
+      "line1": "Load value",
+      "line2": "i_load_val[31:0]",
+      "block_type": "port"
+    },
+    {
+      "key": "pri",
+      "line1": "Reload/hold priority",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "dec",
+      "line1": "Decrement",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "zero",
+      "line1": "Zero detect",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "reg",
+      "line1": "Counter register",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "val",
+      "line1": "Count",
+      "line2": "o_cnt_val[31:0]",
+      "block_type": "port"
+    }
+  ],
+  "connectors": [
+    {
+      "src": "ctl",
+      "dst": "pri",
+      "label": "enable, halt, stop"
+    },
+    {
+      "src": "ev",
+      "dst": "pri",
+      "label": "reload"
+    },
+    {
+      "src": "ld",
+      "dst": "reg",
+      "label": "load value"
+    },
+    {
+      "src": "pri",
+      "dst": "reg",
+      "label": "hold / load / count"
+    },
+    {
+      "src": "reg",
+      "dst": "dec",
+      "label": "count"
+    },
+    {
+      "src": "dec",
+      "dst": "reg",
+      "label": "count - 1"
+    },
+    {
+      "src": "reg",
+      "dst": "zero",
+      "label": "count"
+    },
+    {
+      "src": "zero",
+      "dst": "pri",
+      "label": "count is 0"
+    },
+    {
+      "src": "reg",
+      "dst": "val",
+      "label": "count"
+    }
+  ],
+  "note": "Clock and reset are not drawn: all blocks use i_clk_wdog / i_rst_n_wdog."
+}

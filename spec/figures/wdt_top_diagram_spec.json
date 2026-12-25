@@ -1,0 +1,81 @@
+{
+  "name": "wdt_top_diagram",
+  "frame": "m_vlsit_wdt_wrap",
+  "blocks": [
+    {
+      "key": "apb",
+      "line1": "APB4 requester",
+      "line2": "i_wdt_apb_*",
+      "block_type": "port"
+    },
+    {
+      "key": "ck",
+      "line1": "Clocks and resets",
+      "line2": "pclk, preset_n, clk, rst_n",
+      "block_type": "port"
+    },
+    {
+      "key": "ul",
+      "line1": "Write unlock",
+      "line2": "i_wdt_other_unlock",
+      "block_type": "port"
+    },
+    {
+      "key": "t",
+      "line1": "u_vlsit_wdt_top",
+      "line2": "(m_vlsit_wdt_top)",
+      "block_type": "instance"
+    },
+    {
+      "key": "rsp",
+      "line1": "APB4 response",
+      "line2": "o_wdt_apb_*",
+      "block_type": "port"
+    },
+    {
+      "key": "it",
+      "line1": "Interrupt controller",
+      "line2": "o_wdt_int",
+      "block_type": "port"
+    },
+    {
+      "key": "rs",
+      "line1": "SoC reset controller",
+      "line2": "o_wdt_rst",
+      "block_type": "port"
+    }
+  ],
+  "connectors": [
+    {
+      "src": "apb",
+      "dst": "t",
+      "label": "APB request"
+    },
+    {
+      "src": "ck",
+      "dst": "t",
+      "label": "two async domains"
+    },
+    {
+      "src": "ul",
+      "dst": "t",
+      "label": "unlock level"
+    },
+    {
+      "src": "t",
+      "dst": "rsp",
+      "label": "APB response"
+    },
+    {
+      "src": "t",
+      "dst": "it",
+      "label": "level interrupt"
+    },
+    {
+      "src": "t",
+      "dst": "rs",
+      "label": "reset pulse"
+    }
+  ],
+  "note": "The wrapper holds port naming and fixed parameters only."
+}

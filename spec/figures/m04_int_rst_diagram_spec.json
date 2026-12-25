@@ -1,0 +1,205 @@
+{
+  "name": "m04_int_rst_diagram",
+  "frame": "m_vlsit_wdt_int_rst",
+  "blocks": [
+    {
+      "key": "cnt",
+      "line1": "Count",
+      "line2": "i_cnt_val[31:0]",
+      "block_type": "port"
+    },
+    {
+      "key": "ctl",
+      "line1": "Control",
+      "line2": "i_wdt_en, i_halt, i_resen",
+      "block_type": "port"
+    },
+    {
+      "key": "ev",
+      "line1": "Write events",
+      "line2": "i_ld_write, i_raw_w1c",
+      "block_type": "port"
+    },
+    {
+      "key": "inj",
+      "line1": "Injection",
+      "line2": "i_irq_inj",
+      "block_type": "port"
+    },
+    {
+      "key": "irq",
+      "line1": "IRQ state",
+      "line2": "i_irq_raw, i_irq_en",
+      "block_type": "port"
+    },
+    {
+      "key": "exp",
+      "line1": "Expiration detect",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "svc",
+      "line1": "Service qualify",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "pend",
+      "line1": "Pending state",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "rreq",
+      "line1": "Reset request",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "edge",
+      "line1": "Injection edge",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "rset",
+      "line1": "Raw set merge",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "iout",
+      "line1": "Interrupt output",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "os",
+      "line1": "Service",
+      "line2": "o_service",
+      "block_type": "port"
+    },
+    {
+      "key": "orr",
+      "line1": "Reset request",
+      "line2": "o_rst_set, o_cnt_stop",
+      "block_type": "port"
+    },
+    {
+      "key": "ors",
+      "line1": "Raw set",
+      "line2": "o_raw_set",
+      "block_type": "port"
+    },
+    {
+      "key": "oi",
+      "line1": "Interrupt",
+      "line2": "o_int_wdog",
+      "block_type": "port"
+    }
+  ],
+  "connectors": [
+    {
+      "src": "cnt",
+      "dst": "exp",
+      "label": "count"
+    },
+    {
+      "src": "ctl",
+      "dst": "exp",
+      "label": "enable, halt"
+    },
+    {
+      "src": "ev",
+      "dst": "exp",
+      "label": "load strobe"
+    },
+    {
+      "src": "ev",
+      "dst": "svc",
+      "label": "raw W1C"
+    },
+    {
+      "src": "ctl",
+      "dst": "rreq",
+      "label": "resen"
+    },
+    {
+      "src": "exp",
+      "dst": "pend",
+      "label": "expiration"
+    },
+    {
+      "src": "exp",
+      "dst": "rreq",
+      "label": "expiration"
+    },
+    {
+      "src": "exp",
+      "dst": "rset",
+      "label": "expiration"
+    },
+    {
+      "src": "pend",
+      "dst": "svc",
+      "label": "pending"
+    },
+    {
+      "src": "pend",
+      "dst": "rreq",
+      "label": "pending"
+    },
+    {
+      "src": "svc",
+      "dst": "pend",
+      "label": "service"
+    },
+    {
+      "src": "svc",
+      "dst": "rreq",
+      "label": "service"
+    },
+    {
+      "src": "svc",
+      "dst": "os",
+      "label": "service"
+    },
+    {
+      "src": "rreq",
+      "dst": "orr",
+      "label": "request, stop"
+    },
+    {
+      "src": "rreq",
+      "dst": "rset",
+      "label": "reset taken"
+    },
+    {
+      "src": "inj",
+      "dst": "edge",
+      "label": "inject field"
+    },
+    {
+      "src": "edge",
+      "dst": "rset",
+      "label": "rising edge"
+    },
+    {
+      "src": "rset",
+      "dst": "ors",
+      "label": "set pulse"
+    },
+    {
+      "src": "irq",
+      "dst": "iout",
+      "label": "raw, enable"
+    },
+    {
+      "src": "iout",
+      "dst": "oi",
+      "label": "registered"
+    }
+  ],
+  "note": "Clock and reset are not drawn: all blocks use i_clk_wdog / i_rst_n_wdog."
+}

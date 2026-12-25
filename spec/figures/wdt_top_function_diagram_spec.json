@@ -1,0 +1,166 @@
+{
+  "name": "wdt_top_function_diagram",
+  "frame": "m_vlsit_wdt_top",
+  "blocks": [
+    {
+      "key": "apb",
+      "line1": "APB request",
+      "line2": "psel, penable, paddr, pwrite, pwdata",
+      "block_type": "port"
+    },
+    {
+      "key": "ul",
+      "line1": "Write unlock",
+      "line2": "i_unlock (asynchronous)",
+      "block_type": "port"
+    },
+    {
+      "key": "err",
+      "line1": "u_vlsit_wdt_apb_err",
+      "line2": "(m_vlsit_wdt_apb_err)",
+      "block_type": "instance"
+    },
+    {
+      "key": "sy",
+      "line1": "u_vlsit_lib_sync_unlock",
+      "line2": "(m_vlsit_lib_sync_..._reset_n)",
+      "block_type": "instance"
+    },
+    {
+      "key": "lk",
+      "line1": "Reject merge",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "csr",
+      "line1": "u_vlsit_wdt_csr",
+      "line2": "(m_vlsit_wdt_csr)",
+      "block_type": "instance"
+    },
+    {
+      "key": "ev",
+      "line1": "Register event decode",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "st",
+      "line1": "Masked status",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "core",
+      "line1": "u_vlsit_wdt_core",
+      "line2": "(m_vlsit_wdt_core)",
+      "block_type": "instance"
+    },
+    {
+      "key": "rsp",
+      "line1": "APB response",
+      "line2": "prdata, pready, pslverr",
+      "block_type": "port"
+    },
+    {
+      "key": "it",
+      "line1": "Interrupt",
+      "line2": "o_int_wdog",
+      "block_type": "port"
+    },
+    {
+      "key": "rs",
+      "line1": "Reset pulse",
+      "line2": "o_wdogres",
+      "block_type": "port"
+    }
+  ],
+  "connectors": [
+    {
+      "src": "apb",
+      "dst": "err",
+      "label": "address"
+    },
+    {
+      "src": "apb",
+      "dst": "lk",
+      "label": "pwrite"
+    },
+    {
+      "src": "ul",
+      "dst": "sy",
+      "label": "unlock"
+    },
+    {
+      "src": "sy",
+      "dst": "lk",
+      "label": "unlock (APB)"
+    },
+    {
+      "src": "apb",
+      "dst": "csr",
+      "label": "APB"
+    },
+    {
+      "src": "err",
+      "dst": "lk",
+      "label": "address error"
+    },
+    {
+      "src": "lk",
+      "dst": "csr",
+      "label": "reject on PPROT[1]"
+    },
+    {
+      "src": "csr",
+      "dst": "rsp",
+      "label": "APB response"
+    },
+    {
+      "src": "csr",
+      "dst": "ev",
+      "label": "write event, address"
+    },
+    {
+      "src": "apb",
+      "dst": "ev",
+      "label": "pwdata[0]"
+    },
+    {
+      "src": "ev",
+      "dst": "core",
+      "label": "load strobe, raw W1C"
+    },
+    {
+      "src": "csr",
+      "dst": "core",
+      "label": "control, IRQ fields"
+    },
+    {
+      "src": "core",
+      "dst": "csr",
+      "label": "count, raw set"
+    },
+    {
+      "src": "csr",
+      "dst": "st",
+      "label": "raw, enable"
+    },
+    {
+      "src": "st",
+      "dst": "csr",
+      "label": "status"
+    },
+    {
+      "src": "core",
+      "dst": "it",
+      "label": "interrupt"
+    },
+    {
+      "src": "core",
+      "dst": "rs",
+      "label": "reset pulse"
+    }
+  ],
+  "note": "APB domain: apb_err, unlock synchronizer, reject merge and the bus side of the CSR. All other blocks use the WDT clock."
+}

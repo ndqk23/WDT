@@ -1,0 +1,45 @@
+{
+  "head": {
+    "text": "DBGEN holds the counter; a LOAD write still reloads it while halted"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p............."
+    },
+    [
+      "Control",
+      {
+        "name": "wd_cnt_ctrl.dbgen",
+        "wave": "0.1.......0..."
+      },
+      {
+        "name": "w_ld_strobe",
+        "wave": "0.....10......"
+      }
+    ],
+    [
+      "Counter",
+      {
+        "name": "o_cnt_val",
+        "wave": "===....=...===",
+        "data": [
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "0............."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "DBGEN is set in cycle 1 and cleared in cycle 9 (commit cycles). The LOAD write in cycle 5 changes the held value to 4 in cycle 7. Counting resumes from 4 after the halt ends. No timeout is processed while halted."
+  }
+}

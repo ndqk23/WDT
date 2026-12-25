@@ -1,0 +1,68 @@
+{
+  "head": {
+    "text": "Coordinated reset release and first APB transfer"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_pclk",
+      "wave": "p..................."
+    },
+    {
+      "name": "i_wdt_clk",
+      "wave": "p...................",
+      "phase": 0.5
+    },
+    [
+      "Reset",
+      {
+        "name": "i_wdt_preset_n",
+        "wave": "0..1................"
+      },
+      {
+        "name": "i_wdt_rst_n",
+        "wave": "0..1................"
+      }
+    ],
+    [
+      "First transfer",
+      {
+        "name": "i_wdt_apb_psel",
+        "wave": "0....1...........0.."
+      },
+      {
+        "name": "i_wdt_apb_penable",
+        "wave": "0.....1..........0.."
+      },
+      {
+        "name": "reg_wr_req (APB)",
+        "wave": "0.....1....0........"
+      },
+      {
+        "name": "w_wr_req_reg (WDT)",
+        "wave": "0......1....0......."
+      },
+      {
+        "name": "w_wr_ack_bus (APB)",
+        "wave": "0.........1....0...."
+      },
+      {
+        "name": "o_wdt_apb_pready",
+        "wave": "0...............10.."
+      }
+    ],
+    [
+      "Outputs",
+      {
+        "name": "o_wdt_int",
+        "wave": "0..................."
+      },
+      {
+        "name": "o_wdt_rst",
+        "wave": "0..................."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "Both resets are asserted together and each is released synchronously to its own clock. The requester starts the first transfer only after both domains are out of reset."
+  }
+}

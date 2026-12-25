@@ -1,0 +1,73 @@
+{
+  "head": {
+    "text": "APB read at 600/600 MHz: 10 wait cycles, data captured in the WDT domain first"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_pclk",
+      "wave": "p..............."
+    },
+    [
+      "APB",
+      {
+        "name": "i_wdt_apb_psel",
+        "wave": "01...........0.."
+      },
+      {
+        "name": "i_wdt_apb_penable",
+        "wave": "0.1..........0.."
+      },
+      {
+        "name": "i_wdt_apb_pwrite",
+        "wave": "0..............."
+      },
+      {
+        "name": "i_wdt_apb_paddr",
+        "wave": "x=...........x..",
+        "data": [
+          "wd_cnt_val"
+        ]
+      },
+      {
+        "name": "o_wdt_apb_pready",
+        "wave": "0...........10.."
+      },
+      {
+        "name": "o_wdt_apb_prdata",
+        "wave": "x...........=...",
+        "data": [
+          "COUNT"
+        ]
+      }
+    ],
+    [
+      "CDC (WDT flops change at mid-cycle)",
+      {
+        "name": "reg_rd_req (APB)",
+        "wave": "0.1....0........"
+      },
+      {
+        "name": "w_rd_req_reg (WDT)",
+        "wave": "0..1....0......."
+      },
+      {
+        "name": "w_rd_en (WDT)",
+        "wave": "0..10..........."
+      },
+      {
+        "name": "reg_rdata (WDT)",
+        "wave": "x...=...........",
+        "data": [
+          "COUNT"
+        ]
+      },
+      {
+        "name": "w_rd_ack_bus (APB)",
+        "wave": "0.....1....0...."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "Read data is stored by a WDT-domain register while w_rd_en is high and is stable before the acknowledge reaches the APB domain. WDT-domain rows are drawn on the APB cycle grid; the real edges are at an unknown phase, so one more wait cycle is possible."
+  }
+}

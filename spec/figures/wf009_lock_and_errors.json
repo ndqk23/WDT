@@ -1,0 +1,70 @@
+{
+  "head": {
+    "text": "Locked write and invalid addresses return PSLVERR; an unlocked write is accepted"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_pclk",
+      "wave": "p......................."
+    },
+    {
+      "name": "i_wdt_other_unlock",
+      "wave": "0.....1................."
+    },
+    {
+      "name": "unlock (synchronized)",
+      "wave": "0.......1..............."
+    },
+    [
+      "APB",
+      {
+        "name": "i_wdt_apb_psel",
+        "wave": "01.01.01.01...........0."
+      },
+      {
+        "name": "i_wdt_apb_penable",
+        "wave": "0.10.10.10.1..........0."
+      },
+      {
+        "name": "i_wdt_apb_pwrite",
+        "wave": "01.01.01.01...........0."
+      },
+      {
+        "name": "i_wdt_apb_paddr",
+        "wave": "x=.x=.x=.x=...........x.",
+        "data": [
+          "wd_cnt_ctrl",
+          "0x0001",
+          "0x1024",
+          "wd_cnt_ctrl"
+        ]
+      },
+      {
+        "name": "w_apb_reject",
+        "wave": "01.01.01.0.............."
+      },
+      {
+        "name": "o_wdt_apb_pready",
+        "wave": "0.10.10.10...........10."
+      },
+      {
+        "name": "o_wdt_apb_pslverr",
+        "wave": "0.1........0............"
+      }
+    ],
+    [
+      "Result",
+      {
+        "name": "wd_cnt_ctrl",
+        "wave": "=............=..........",
+        "data": [
+          "OLD",
+          "NEW"
+        ]
+      }
+    ]
+  ],
+  "foot": {
+    "text": "Transfer 1 writes while locked, transfer 2 uses a misaligned and transfer 3 an unmapped address. All three are rejected in the SETUP phase, without a wait cycle and without a register change. Transfer 4 starts after unlock is synchronized and is accepted. PSLVERR is valid only while PSEL, PENABLE and PREADY are high; the CSR holds its last value between transfers."
+  }
+}

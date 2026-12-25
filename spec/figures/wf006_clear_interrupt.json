@@ -1,0 +1,62 @@
+{
+  "head": {
+    "text": "W1C of a real timeout services and reloads the watchdog"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p..........."
+    },
+    [
+      "Service",
+      {
+        "name": "w_raw_w1c",
+        "wave": "0.....10...."
+      },
+      {
+        "name": "o_service",
+        "wave": "0.....10...."
+      }
+    ],
+    [
+      "WDT response",
+      {
+        "name": "o_cnt_val",
+        "wave": "============",
+        "data": [
+          "2",
+          "1",
+          "0",
+          "8",
+          "7",
+          "6",
+          "5",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4"
+        ]
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "0..1...0...."
+      },
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "0..1...0...."
+      },
+      {
+        "name": "wd_irq_sts.timeout",
+        "wave": "0..1...0...."
+      },
+      {
+        "name": "o_wdt_int",
+        "wave": "0...1...0..."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The write of 1 to wd_irq_raw.timeout commits in cycle 6. At the next edge the raw cause and pending clear and the counter reloads. o_wdt_int falls one period after the status."
+  }
+}

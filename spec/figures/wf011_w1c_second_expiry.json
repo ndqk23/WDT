@@ -1,0 +1,62 @@
+{
+  "head": {
+    "text": "W1C in the same cycle as the second expiration: no reset, cause kept"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p......."
+    },
+    [
+      "Same cycle",
+      {
+        "name": "o_cnt_val",
+        "wave": "========",
+        "data": [
+          "3",
+          "2",
+          "1",
+          "0",
+          "5",
+          "4",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "name": "w_raw_w1c",
+        "wave": "0..10..."
+      },
+      {
+        "name": "expiration",
+        "wave": "0..10..."
+      }
+    ],
+    [
+      "Result",
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "1......."
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "1......."
+      },
+      {
+        "name": "o_wdt_int",
+        "wave": "1......."
+      },
+      {
+        "name": "o_rst_set",
+        "wave": "0......."
+      },
+      {
+        "name": "o_wdt_rst",
+        "wave": "0......."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "In cycle 3 the counter is 0 with a pending timeout and the W1C commits. The service blocks the reset request. The expiration is recorded as a new first timeout: raw and pending stay 1 and the counter reloads."
+  }
+}

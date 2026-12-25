@@ -1,0 +1,57 @@
+{
+  "head": {
+    "text": "Unserviced second timeout starts the exact programmed reset pulse"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p............"
+    },
+    [
+      "Second timeout",
+      {
+        "name": "timeout_pending",
+        "wave": "1............"
+      },
+      {
+        "name": "wd_cnt_ctrl.wdt_en",
+        "wave": "1....0......."
+      },
+      {
+        "name": "o_cnt_val",
+        "wave": "====.........",
+        "data": [
+          "3",
+          "2",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "name": "o_rst_set",
+        "wave": "0..10........"
+      },
+      {
+        "name": "o_cnt_stop state",
+        "wave": "0...1........"
+      }
+    ],
+    [
+      "Exact pulse",
+      {
+        "name": "pulse_m1 (captured)",
+        "wave": "=............",
+        "data": [
+          "2 (N = 3)"
+        ]
+      },
+      {
+        "name": "o_wdt_rst",
+        "wave": "0...1..0....."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "pulse_m1 = 2 gives exactly 3 periods. The request is high in cycle 3 and the pulse starts in cycle 4. WDT_EN falls in cycle 5, during the pulse, and does not shorten it. The counter stays stopped until i_wdt_rst_n is asserted."
+  }
+}

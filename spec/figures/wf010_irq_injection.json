@@ -1,0 +1,63 @@
+{
+  "head": {
+    "text": "Injection sets the raw cause only; W1C of an injected cause does not reload"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p............"
+    },
+    [
+      "Injection and IRQ",
+      {
+        "name": "wd_irq_inj.timeout",
+        "wave": "0...1..0....."
+      },
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "0....1....0.."
+      },
+      {
+        "name": "wd_irq_sts.timeout",
+        "wave": "0....1....0.."
+      },
+      {
+        "name": "o_wdt_int",
+        "wave": "0.....1....0."
+      },
+      {
+        "name": "w_raw_w1c",
+        "wave": "0........10.."
+      }
+    ],
+    [
+      "Watchdog unchanged",
+      {
+        "name": "o_cnt_val",
+        "wave": "=============",
+        "data": [
+          "15",
+          "14",
+          "13",
+          "12",
+          "11",
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3"
+        ]
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "0............"
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The injection field rises in cycle 4 and the raw cause is set one period later. The W1C in cycle 9 clears the raw cause. The counter is never reloaded and pending never sets."
+  }
+}

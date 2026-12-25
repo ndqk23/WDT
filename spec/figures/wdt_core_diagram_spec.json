@@ -1,0 +1,129 @@
+{
+  "name": "wdt_core_diagram",
+  "frame": "m_vlsit_wdt_core",
+  "blocks": [
+    {
+      "key": "cfg",
+      "line1": "CSR control",
+      "line2": "load, wdt_en, dbgen",
+      "block_type": "port"
+    },
+    {
+      "key": "ev",
+      "line1": "Write events",
+      "line2": "i_ld_write, i_raw_w1c",
+      "block_type": "port"
+    },
+    {
+      "key": "irq",
+      "line1": "IRQ and reset control",
+      "line2": "irq_raw, irq_en, irq_inj, resen",
+      "block_type": "port"
+    },
+    {
+      "key": "pw",
+      "line1": "Pulse width",
+      "line2": "i_pulse_m1[7:0]",
+      "block_type": "port"
+    },
+    {
+      "key": "c",
+      "line1": "u_vlsit_wdt_counter",
+      "line2": "(m_vlsit_wdt_counter)",
+      "block_type": "instance"
+    },
+    {
+      "key": "n",
+      "line1": "u_vlsit_wdt_int_rst",
+      "line2": "(m_vlsit_wdt_int_rst)",
+      "block_type": "instance"
+    },
+    {
+      "key": "r",
+      "line1": "u_vlsit_wdt_rst_pulse",
+      "line2": "(m_vlsit_wdt_rst_pulse)",
+      "block_type": "instance"
+    },
+    {
+      "key": "oc",
+      "line1": "Count",
+      "line2": "o_cnt_val[31:0]",
+      "block_type": "port"
+    },
+    {
+      "key": "oi",
+      "line1": "Interrupt and cause",
+      "line2": "o_int_wdog, o_raw_set",
+      "block_type": "port"
+    },
+    {
+      "key": "o",
+      "line1": "Reset pulse",
+      "line2": "o_wdogres",
+      "block_type": "port"
+    }
+  ],
+  "connectors": [
+    {
+      "src": "cfg",
+      "dst": "c",
+      "label": "load, enable, halt"
+    },
+    {
+      "src": "cfg",
+      "dst": "n",
+      "label": "enable, halt"
+    },
+    {
+      "src": "ev",
+      "dst": "c",
+      "label": "load strobe"
+    },
+    {
+      "src": "ev",
+      "dst": "n",
+      "label": "load strobe, W1C"
+    },
+    {
+      "src": "irq",
+      "dst": "n",
+      "label": "raw, en, inj, resen"
+    },
+    {
+      "src": "pw",
+      "dst": "r",
+      "label": "N - 1"
+    },
+    {
+      "src": "c",
+      "dst": "n",
+      "label": "o_cnt_val"
+    },
+    {
+      "src": "n",
+      "dst": "c",
+      "label": "o_service, o_cnt_stop"
+    },
+    {
+      "src": "n",
+      "dst": "r",
+      "label": "o_rst_set"
+    },
+    {
+      "src": "c",
+      "dst": "oc",
+      "label": "count"
+    },
+    {
+      "src": "n",
+      "dst": "oi",
+      "label": "interrupt, raw set"
+    },
+    {
+      "src": "r",
+      "dst": "o",
+      "label": "pulse"
+    }
+  ],
+  "note": "Clock and reset are not drawn: all blocks use i_clk_wdog / i_rst_n_wdog."
+}

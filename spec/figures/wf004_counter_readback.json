@@ -1,0 +1,60 @@
+{
+  "head": {
+    "text": "LOAD write reloads the live counter; timeout after LOAD + 1 periods"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p........."
+    },
+    [
+      "WDT counter",
+      {
+        "name": "wd_cnt_ld commit",
+        "wave": "010......."
+      },
+      {
+        "name": "wd_cnt_ld.load",
+        "wave": "=.=.......",
+        "data": [
+          "9",
+          "3"
+        ]
+      },
+      {
+        "name": "w_ld_strobe",
+        "wave": "0.10......"
+      },
+      {
+        "name": "o_cnt_val",
+        "wave": "==========",
+        "data": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "0",
+          "3",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    [
+      "Timeout",
+      {
+        "name": "timeout_pending",
+        "wave": "0......1.."
+      },
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "0......1.."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "Cycle 1: wd_cnt_ld commits 3. Cycle 2: the reload strobe is high and LOAD already holds 3. The counter shows 3 in cycle 3, reaches 0 in cycle 6 and the timeout cause is set at the end of cycle 6, 4 periods after the reload."
+  }
+}

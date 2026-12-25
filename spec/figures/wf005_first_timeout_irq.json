@@ -1,0 +1,63 @@
+{
+  "head": {
+    "text": "First timeout; interrupt enable and watchdog enable are independent"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p............."
+    },
+    [
+      "Watchdog",
+      {
+        "name": "wd_cnt_ctrl.wdt_en",
+        "wave": "1..........0.."
+      },
+      {
+        "name": "o_cnt_val",
+        "wave": "=============.",
+        "data": [
+          "3",
+          "2",
+          "1",
+          "0",
+          "12",
+          "11",
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "12"
+        ]
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "0...1.......0."
+      }
+    ],
+    [
+      "Interrupt",
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "0...1........."
+      },
+      {
+        "name": "wd_irq_en.timeout",
+        "wave": "0......1......"
+      },
+      {
+        "name": "wd_irq_sts.timeout",
+        "wave": "0......1......"
+      },
+      {
+        "name": "o_wdt_int",
+        "wave": "0.......1....."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The timeout is recorded with the interrupt masked. IRQ_EN commits in cycle 6, status rises in cycle 7 and o_wdt_int one period later. WDT_EN is cleared in cycle 10: one period after the field falls the counter returns to LOAD (12) and pending clears; the raw cause and the interrupt stay."
+  }
+}

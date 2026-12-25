@@ -1,0 +1,64 @@
+{
+  "name": "m02_apb_err_diagram",
+  "frame": "m_vlsit_wdt_apb_err",
+  "blocks": [
+    {
+      "key": "a",
+      "line1": "Address",
+      "line2": "i_paddr[15:0]",
+      "block_type": "port"
+    },
+    {
+      "key": "al",
+      "line1": "Alignment check",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "rg",
+      "line1": "Map range check",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "m",
+      "line1": "Error merge",
+      "line2": "(function)",
+      "block_type": "function"
+    },
+    {
+      "key": "o",
+      "line1": "Error",
+      "line2": "o_err",
+      "block_type": "port"
+    }
+  ],
+  "connectors": [
+    {
+      "src": "a",
+      "dst": "al",
+      "label": "bits [1:0]"
+    },
+    {
+      "src": "a",
+      "dst": "rg",
+      "label": "full address"
+    },
+    {
+      "src": "al",
+      "dst": "m",
+      "label": "misaligned"
+    },
+    {
+      "src": "rg",
+      "dst": "m",
+      "label": "unmapped"
+    },
+    {
+      "src": "m",
+      "dst": "o",
+      "label": "error"
+    }
+  ],
+  "note": "Combinational module; no clock or reset."
+}

@@ -1,0 +1,78 @@
+{
+  "head": {
+    "text": "APB write at 600/600 MHz: 10 wait cycles, one register update"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_pclk",
+      "wave": "p..............."
+    },
+    [
+      "APB",
+      {
+        "name": "i_wdt_apb_psel",
+        "wave": "01...........0.."
+      },
+      {
+        "name": "i_wdt_apb_penable",
+        "wave": "0.1..........0.."
+      },
+      {
+        "name": "i_wdt_apb_pwrite",
+        "wave": "01...........0.."
+      },
+      {
+        "name": "i_wdt_apb_paddr",
+        "wave": "x=...........x..",
+        "data": [
+          "wd_cnt_ld"
+        ]
+      },
+      {
+        "name": "i_wdt_apb_pwdata",
+        "wave": "x=...........x..",
+        "data": [
+          "LOAD"
+        ]
+      },
+      {
+        "name": "o_wdt_apb_pready",
+        "wave": "0...........10.."
+      },
+      {
+        "name": "o_wdt_apb_pslverr",
+        "wave": "0..............."
+      }
+    ],
+    [
+      "CDC (WDT flops change at mid-cycle)",
+      {
+        "name": "reg_wr_req (APB)",
+        "wave": "0.1....0........"
+      },
+      {
+        "name": "w_wr_req_reg (WDT)",
+        "wave": "0..1....0......."
+      },
+      {
+        "name": "w_wr_en = commit (WDT)",
+        "wave": "0..10..........."
+      },
+      {
+        "name": "wd_cnt_ld.load",
+        "wave": "=...=...........",
+        "data": [
+          "OLD",
+          "LOAD"
+        ]
+      },
+      {
+        "name": "w_wr_ack_bus (APB)",
+        "wave": "0.....1....0...."
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The register updates once, at the WDT edge that ends w_wr_en, before PREADY. PADDR, PWRITE and PWDATA stay stable until PREADY as required by IHI 0024."
+  }
+}
