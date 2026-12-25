@@ -60,7 +60,7 @@ The target changes are specified here for a later RTL update. This revision chan
 | Technology / library | ASIC standard cells; the signoff DFF branch (`VLSIT_SIGNOFF`) uses SC7P5T_DFFRQX4_CSC20L. Library delay data and corners are not supplied |
 | Workload | Software configures, enables, services, reads status and clears first-timeout state |
 | Clocks | `i_wdt_pclk` 600 MHz and `i_wdt_clk` 600 MHz, from independent asynchronous sources (user, 2026-12-25) |
-| Security | No external PPROT; `i_wdt_other_unlock` gates writes after synchronization |
+| Security | No external PPROT; `i_wdt_other_unlock` gates writes after synchronization. It should come from the SYSREG of the block that integrates the WDT; default unlocked (ASM-022) |
 | Dependencies | APB requester, independent APB/WDT clocks, coordinated reset control, WDT clock source and signoff DFF library |
 
 ### 1.3 Feature summary
@@ -215,7 +215,7 @@ The hierarchy of the supplied RTL is preserved. The diagrams in this revision sh
 | i_wdt_preset_n | Input | 1 | Active-low APB reset | APB | Reset | 0 | Async assert; SoC sync release |
 | i_wdt_clk | Input | 1 | WDT clock | WDT | Clock | No reset value | Rising edge |
 | i_wdt_rst_n | Input | 1 | Active-low WDT reset | WDT | Reset | 0 | Async assert; SoC sync release |
-| i_wdt_other_unlock | Input | 1 | External CSR write unlock | Asynchronous | Level | 0 blocks writes | Two-stage synchronizer in the APB domain; used in the SETUP phase |
+| i_wdt_other_unlock | Input | 1 | External CSR write unlock: 1 = unlocked, 0 = locked. Should be connected to a SYSREG field of the block that integrates the WDT | Asynchronous | Level | Default 1 (unlocked), set by the SYSREG reset value; 0 blocks writes | Two-stage synchronizer in the APB domain; used in the SETUP phase |
 | i_wdt_apb_paddr | Input | 16 | Local APB byte address | APB | data (address) | No fixed idle value | Stable through completion |
 | i_wdt_apb_psel | Input | 1 | APB select | APB | level (control) | 0 idle | APB setup/access |
 | i_wdt_apb_penable | Input | 1 | APB access phase | APB | level (control) | 0 outside access | Setup then access |
@@ -226,6 +226,8 @@ The hierarchy of the supplied RTL is preserved. The diagrams in this revision sh
 | o_wdt_apb_pslverr | Output | 1 | APB error response | APB | level (error) | 0 on reset | Valid with PREADY |
 | o_wdt_int | Output | 1 | Registered copy of `wd_irq_sts.timeout` | WDT | Level | 0 on reset | One WDT period after the status |
 | o_wdt_rst | Output | 1 | Active-high reset request pulse | WDT | Pulse | 0 on reset | Registered; 1 to 256 WDT periods |
+
+**Write-unlock connection.** `i_wdt_other_unlock` should be connected to a 1-bit field in the system registers (SYSREG) of the block that integrates the WDT IP. The reset value of this field is 1, so the WDT is unlocked by default and software can program it after reset. Software writes 0 to the field to lock the WDT and 1 to unlock it. The field belongs to the integrating block and is not part of the WDT register map; its name and address are defined there. The WDT has no internal default for this pin, so the pin must not be left open (ASM-022).
 
 PSTRB and PPROT are not wrapper ports. The CSR PSTRB input is tied to `4'b1111`, so partial writes are not supported. Bit 1 of the CSR PPROT input carries the local address error (section 11.3); no external privilege attribute is received.
 
@@ -435,7 +437,7 @@ The IP has no DMA. It supports six operating modes, each with its own sequence b
 
 ```mermaid
 flowchart TD
-    S01["S01 [M] Release both resets"] --> S02["S02 [M] Raise write unlock"]
+    S01["S01 [M] Release both resets"] --> S02["S02 [M] Make sure write unlock is high"]
     S02 --> S03["S03 [M] Write timeout interval"]
     S03 --> S04["S04 [M] Write pulse width and RESEN, WDT_EN = 0"]
     S04 --> S05["S05 [O] Enable interrupt, when used"]
@@ -453,7 +455,7 @@ flowchart TD
 | No. | Step | Option (M/O) | Interface | CSR | Description |
 |---|---|---|---|---|---|
 | S01 | Release both resets | M | SoC reset | N/A: reset pins | Release each reset synchronously to its clock after both clocks are stable. |
-| S02 | Raise write unlock | M | `i_wdt_other_unlock` = 1 | N/A: SoC signal | Allows register writes. |
+| S02 | Make sure write unlock is high | M | `i_wdt_other_unlock` = 1 | N/A: SYSREG field of the integrating block | Allows register writes. The field is 1 after reset; write 1 only if software locked the WDT before. |
 | S03 | Write timeout interval | M | APB write | `wd_cnt_ld.load` = L | Interval is (L + 1) / 600 MHz. |
 | S04 | Write pulse width and RESEN | M | APB write | `wd_cnt_ctrl.pulse_m1` ≥ 0x45, `wd_cnt_ctrl.resen`, `wd_cnt_ctrl.wdt_en` = 0 | Sets the reset behavior before counting starts. |
 | S05 | Enable interrupt | O | APB write | `wd_irq_en.timeout` = 1 | Used by the interrupt modes; skip it for polling. |
@@ -473,14 +475,14 @@ flowchart TD
 | No. | Step | Option (M/O) | Interface | CSR | Description |
 |---|---|---|---|---|---|
 | I01 | Check the version | O | APB read | `wd_version.major` = 0x1 | Confirms the register model. |
-| I02 | Raise write unlock | M | `i_wdt_other_unlock` = 1 | N/A: SoC signal | Wait three APB cycles before the first write. |
+| I02 | Make sure write unlock is high | M | `i_wdt_other_unlock` = 1 | N/A: SYSREG field of the integrating block | The field is 1 after reset. If software locked the WDT, write 1 and wait three APB cycles before the first write. |
 | I03 | Write the interval | M | APB write | `wd_cnt_ld.load` = L | Use 0x23C345FF for 1 s. |
 | I04 | Write the reset policy | M | APB write | `wd_cnt_ctrl.pulse_m1` ≥ 0x45, `wd_cnt_ctrl.resen`; `wdt_en` = 0, `dbgen` = 0 | Keeps the watchdog stopped. 0x45 is the reset value and gives 116.7 ns, the minimum for the 26 MHz reset controller. A write to this register replaces all fields, so include it. |
 | I05 | Clear an old cause | M | APB write | `wd_irq_raw.timeout` = 1 (W1C) | Removes a cause kept from an earlier disable. |
 | I06 | Set the interrupt enable | M | APB write | `wd_irq_en.timeout` = 0 or 1 | Selects polling or interrupt. |
 | I07 | Read back | O | APB read | `wd_cnt_ld.load`, `wd_cnt_ctrl` | A locked write returns PSLVERR, so the read is only an extra check. |
 | I08 | Start | M | APB write | `wd_cnt_ctrl.wdt_en` = 1, other fields unchanged | The first interval starts. |
-| I09 | Lower write unlock | O | `i_wdt_other_unlock` = 0 | N/A: SoC signal | Protects the setup. Reload and service also need unlock, so raise it for each of them. |
+| I09 | Lower write unlock | O | `i_wdt_other_unlock` = 0 | N/A: SYSREG field of the integrating block | Protects the setup; without this step the WDT stays unlocked. Reload and service also need unlock, so raise it for each of them. |
 
 #### 11.2.3 Interrupt service
 
@@ -783,7 +785,7 @@ Do not use a blanket false path or an asynchronous clock group between the domai
 | Topic | Status | Note |
 |---|---|---|
 | Security boundary | Limited | PPROT absent; external unlock is only write gate |
-| Access control | Integration required | SoC policy drives unlock. While unlocked, one write can disable the watchdog; there is no key sequence |
+| Access control | Integration required | The SYSREG of the integrating block drives unlock. The default is unlocked, so there is no write protection until software locks the WDT. While unlocked, one write can disable the watchdog; there is no key sequence |
 | Secure clearing | Not applicable | No secret state |
 | Information leakage | Limited | Counter/status readable by software |
 | ECC/parity | Not applicable | None in supplied RTL |
@@ -837,6 +839,7 @@ Do not use a blanket false path or an asynchronous clock group between the domai
 | ASM-014 | Decision | The longest interval of 7.158 s at 600 MHz is enough; there is no prescaler | A longer interval needs a slower clock, a prescaler or a wider counter | User, 2026-12-25 |
 | ASM-015 | Decision | `o_wdt_rst` makes the SoC reset both WDT domains | Leaves the stopped state; the SoC must store the request (section 7.3) | User, 2026-12-25 |
 | ASM-016 | Decision | A write while locked returns PSLVERR; it changes the v2.0 behavior, which ignored the write. The top merges the lock into the address-error path in the APB domain | Software sees a rejected write; the generated CSR stays unmodified; the unlock synchronizer moves to the APB domain | User, 2026-12-25 |
+| ASM-022 | Decision | `i_wdt_other_unlock` should be connected to the SYSREG of the block that integrates the WDT; the default value is 1 (unlocked) | Software can program the WDT after reset; there is no write protection until software writes 0 to the SYSREG field. The field name and address belong to the integrating block | User, 2026-12-25 |
 | ASM-017 | Decision | A LOAD write reloads while halted; with `RESEN=0` the watchdog keeps counting after the second expiration | Same as the supplied RTL | User, 2026-12-25 |
 | ASM-021 | Decision | A LOAD reload suppresses an expiration in the same cycle | Same as the supplied RTL; a reload in the last cycle still counts as in time | User, 2026-12-25 |
 | ASM-018 | Decision | `o_wdt_int` is registered, one period after the status | No glitch on the interrupt; v2.0 described it both ways | User, 2026-12-25 |

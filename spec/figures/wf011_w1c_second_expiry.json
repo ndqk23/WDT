@@ -1,6 +1,6 @@
 {
   "head": {
-    "text": "W1C in the same cycle as the second expiration: no reset, cause kept"
+    "text": "W1C phải commit sau timeout đầu tiên, và chậm nhất là trong đúng cycle counter về 0 lần thứ hai."
   },
   "signal": [
     {

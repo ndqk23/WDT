@@ -74,7 +74,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | `o_prdata` | output | 32 | data | APB | 0 | Read data | parent |
 | `o_pready` | output | 1 | level | APB | 0 | Completion | parent |
 | `o_pslverr` | output | 1 | level | APB | 0 | Error | parent |
-| `i_unlock` | input | 1 | level | Asynchronous | 0 blocks writes | Write unlock | synchronizer |
+| `i_unlock` | input | 1 | level | Asynchronous | 1 (unlocked), from the SYSREG reset value | Write unlock: 1 = unlocked, 0 = locked. Driven through the wrapper pin `i_wdt_other_unlock` by the SYSREG of the integrating block (TOP 6.2) | synchronizer |
 | `o_int_wdog` | output | 1 | level | WDT | 0 | Interrupt | parent |
 | `o_wdogres` | output | 1 | pulse | WDT | 0 | Reset request pulse | parent |
 
