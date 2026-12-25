@@ -1,6 +1,6 @@
 {
   "head": {
-    "text": "Unserviced second timeout starts the exact programmed reset pulse"
+    "text": "Unserviced second timeout raises o_wdt_rst until the WDT is reset"
   },
   "signal": [
     {
@@ -11,7 +11,7 @@
       "Second timeout",
       {
         "name": "timeout_pending",
-        "wave": "1............"
+        "wave": "1.........0.."
       },
       {
         "name": "wd_cnt_ctrl.wdt_en",
@@ -19,39 +19,37 @@
       },
       {
         "name": "o_cnt_val",
-        "wave": "====.........",
+        "wave": "====......=..",
         "data": [
           "3",
           "2",
           "1",
-          "0"
+          "0",
+          "0xFFFFFFFF"
         ]
       },
       {
-        "name": "o_rst_set",
+        "name": "w_rst_set",
         "wave": "0..10........"
       },
       {
         "name": "o_cnt_stop state",
-        "wave": "0...1........"
+        "wave": "0...1.....0.."
       }
     ],
     [
-      "Exact pulse",
-      {
-        "name": "pulse_m1 (captured)",
-        "wave": "=............",
-        "data": [
-          "2 (N = 3)"
-        ]
-      },
+      "Reset request",
       {
         "name": "o_wdt_rst",
-        "wave": "0...1..0....."
+        "wave": "0...1.....0.."
+      },
+      {
+        "name": "i_wdt_rst_n",
+        "wave": "1.........0.."
       }
     ]
   ],
   "foot": {
-    "text": "pulse_m1 = 2 gives exactly 3 periods. The request is high in cycle 3 and the pulse starts in cycle 4. WDT_EN falls in cycle 5, during the pulse, and does not shorten it. The counter stays stopped until i_wdt_rst_n is asserted."
+    "text": "The request is high in cycle 3 and o_wdt_rst rises in cycle 4. It has no fixed width: clearing WDT_EN in cycle 5 does not end it. The counter stays stopped at 0. The SoC asserts i_wdt_rst_n in cycle 10, which clears o_wdt_rst and all WDT state asynchronously. The time to the reset is not to scale."
   }
 }

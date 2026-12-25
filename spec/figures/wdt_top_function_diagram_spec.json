@@ -27,6 +27,12 @@
       "block_type": "instance"
     },
     {
+      "key": "sy2",
+      "line1": "u_vlsit_lib_sync_unlock_wdt",
+      "line2": "(m_vlsit_lib_sync_..._reset_n)",
+      "block_type": "instance"
+    },
+    {
       "key": "lk",
       "line1": "Reject merge",
       "line2": "(function)",
@@ -70,7 +76,7 @@
     },
     {
       "key": "rs",
-      "line1": "Reset pulse",
+      "line1": "Reset request",
       "line2": "o_wdogres",
       "block_type": "port"
     }
@@ -84,7 +90,7 @@
     {
       "src": "apb",
       "dst": "lk",
-      "label": "pwrite"
+      "label": "paddr, pwrite"
     },
     {
       "src": "ul",
@@ -139,7 +145,7 @@
     {
       "src": "core",
       "dst": "csr",
-      "label": "count, raw set"
+      "label": "count, raw set, pending"
     },
     {
       "src": "csr",
@@ -159,8 +165,18 @@
     {
       "src": "core",
       "dst": "rs",
-      "label": "reset pulse"
+      "label": "reset request"
+    },
+    {
+      "src": "ul",
+      "dst": "sy2",
+      "label": "unlock"
+    },
+    {
+      "src": "sy2",
+      "dst": "csr",
+      "label": "unlock (WDT)"
     }
   ],
-  "note": "APB domain: apb_err, unlock synchronizer, reject merge and the bus side of the CSR. All other blocks use the WDT clock."
+  "note": "APB domain: apb_err, u_vlsit_lib_sync_unlock, reject merge and the bus side of the CSR. All other blocks use the WDT clock."
 }

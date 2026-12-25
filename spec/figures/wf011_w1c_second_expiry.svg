@@ -50,7 +50,7 @@
 <polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,237.0 478.0,237.0"/>
 <text x="182" y="279" font-size="12" text-anchor="end">o_wdt_int</text>
 <polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,265.0 478.0,265.0"/>
-<text x="182" y="307" font-size="12" text-anchor="end">o_rst_set</text>
+<text x="182" y="307" font-size="12" text-anchor="end">w_rst_set</text>
 <polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,310.0 478.0,310.0"/>
 <text x="182" y="335" font-size="12" text-anchor="end">o_wdt_rst</text>
 <polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,338.0 478.0,338.0"/>

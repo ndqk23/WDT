@@ -1,0 +1,102 @@
+{
+  "head": {
+    "text": "Locked: a write to wd_cnt_ld is rejected, a reload through wd_cnt_rld is accepted"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_pclk",
+      "wave": "p................"
+    },
+    {
+      "name": "unlock (synchronized)",
+      "wave": "0................"
+    },
+    [
+      "APB",
+      {
+        "name": "i_wdt_apb_psel",
+        "wave": "01.01...........0"
+      },
+      {
+        "name": "i_wdt_apb_penable",
+        "wave": "0.10.1..........0"
+      },
+      {
+        "name": "i_wdt_apb_pwrite",
+        "wave": "01.01...........0"
+      },
+      {
+        "name": "i_wdt_apb_paddr",
+        "wave": "x=.x=...........x",
+        "data": [
+          "wd_cnt_ld",
+          "wd_cnt_rld"
+        ]
+      },
+      {
+        "name": "i_wdt_apb_pwdata",
+        "wave": "x=.x=...........x",
+        "data": [
+          "NEW",
+          "1"
+        ]
+      },
+      {
+        "name": "w_apb_reject",
+        "wave": "01.0............."
+      },
+      {
+        "name": "o_wdt_apb_pready",
+        "wave": "0.10...........10"
+      },
+      {
+        "name": "o_wdt_apb_pslverr",
+        "wave": "0.1..0..........."
+      }
+    ],
+    [
+      "WDT domain (flops change at mid-cycle)",
+      {
+        "name": "w_wr_en = commit",
+        "wave": "0.....10........."
+      },
+      {
+        "name": "w_ld_strobe",
+        "wave": "0......10........"
+      },
+      {
+        "name": "wd_cnt_ld.load",
+        "wave": "=................",
+        "data": [
+          "12"
+        ]
+      },
+      {
+        "name": "o_cnt_val",
+        "wave": "=================",
+        "data": [
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "12",
+          "11",
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4"
+        ]
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The lock protects the configuration only. Transfer 1 would change LOAD and is rejected with PSLVERR. Transfer 2 writes 1 to wd_cnt_rld.reload: it commits in cycle 6, the reload strobe is high in cycle 7 and the counter shows LOAD (12) in cycle 8. LOAD does not change. WDT-domain rows are drawn on the APB cycle grid; the real edges are at an unknown phase, so one more wait cycle is possible."
+  }
+}

@@ -21,12 +21,6 @@
       "block_type": "port"
     },
     {
-      "key": "pw",
-      "line1": "Pulse width",
-      "line2": "i_pulse_m1[7:0]",
-      "block_type": "port"
-    },
-    {
       "key": "c",
       "line1": "u_vlsit_wdt_counter",
       "line2": "(m_vlsit_wdt_counter)",
@@ -39,12 +33,6 @@
       "block_type": "instance"
     },
     {
-      "key": "r",
-      "line1": "u_vlsit_wdt_rst_pulse",
-      "line2": "(m_vlsit_wdt_rst_pulse)",
-      "block_type": "instance"
-    },
-    {
       "key": "oc",
       "line1": "Count",
       "line2": "o_cnt_val[31:0]",
@@ -52,13 +40,13 @@
     },
     {
       "key": "oi",
-      "line1": "Interrupt and cause",
-      "line2": "o_int_wdog, o_raw_set",
+      "line1": "Interrupt, cause and pending",
+      "line2": "o_int_wdog, o_raw_set, o_pending",
       "block_type": "port"
     },
     {
       "key": "o",
-      "line1": "Reset pulse",
+      "line1": "Reset request",
       "line2": "o_wdogres",
       "block_type": "port"
     }
@@ -90,11 +78,6 @@
       "label": "raw, en, inj, resen"
     },
     {
-      "src": "pw",
-      "dst": "r",
-      "label": "N - 1"
-    },
-    {
       "src": "c",
       "dst": "n",
       "label": "o_cnt_val"
@@ -105,11 +88,6 @@
       "label": "o_service, o_cnt_stop"
     },
     {
-      "src": "n",
-      "dst": "r",
-      "label": "o_rst_set"
-    },
-    {
       "src": "c",
       "dst": "oc",
       "label": "count"
@@ -117,12 +95,12 @@
     {
       "src": "n",
       "dst": "oi",
-      "label": "interrupt, raw set"
+      "label": "interrupt, raw set, pending"
     },
     {
-      "src": "r",
+      "src": "n",
       "dst": "o",
-      "label": "pulse"
+      "label": "reset request, held"
     }
   ],
   "note": "Clock and reset are not drawn: all blocks use i_clk_wdog / i_rst_n_wdog."

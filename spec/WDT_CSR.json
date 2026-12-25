@@ -35,7 +35,7 @@
           "bits": "[31:0]",
           "type": "rw",
           "reset": "0xFFFFFFFF",
-          "description": "Counter load value sets the unsigned count interval before a watchdog timeout.\n\nUsage: Program the reload value before setting WDT_EN. A write also reloads the live counter but does not acknowledge an existing raw cause or pending state.\n\nValues:\n0x00000000 to 0xFFFFFFFF Counter reload value; timeout interval is LOAD + 1 WDT clock periods (reset value 0xFFFFFFFF).\n\nUnit: WDT clock periods\n\nLimits: None."
+          "description": "Counter load value sets the unsigned count interval before a watchdog timeout.\n\nUsage: Program the reload value before setting WDT_EN. A write also reloads the live counter but does not acknowledge an existing raw cause or pending state.\n\nValues:\n0x00000000 to 0xFFFFFFFF Counter reload value; timeout interval is LOAD + 1 WDT clock periods (reset value 0xFFFFFFFF).\n\nUnit: WDT clock periods\n\nLimits: Writes are rejected while the WDT is locked; use wd_cnt_rld to reload then."
         }
       ]
     },
@@ -56,18 +56,11 @@
     {
       "name": "wd_cnt_ctrl",
       "offset": "0x100C",
-      "description": "Watchdog control register. Enables counting and selects timeout and reset-pulse behavior.",
+      "description": "Watchdog control register. Enables counting and selects timeout and reset behavior.",
       "fields": [
         {
-          "name": "pulse_m1",
-          "bits": "[15:8]",
-          "type": "rw",
-          "reset": "0x45",
-          "description": "Reset pulse width encodes the requested number of WDT clock periods minus one.\n\nUsage: Program while WDT_EN is zero, before enabling the watchdog; the value is captured when a reset pulse starts.\n\nValues:\n0x00 to 0xFF Encodes 1 to 256 WDT periods as value plus one (reset value 0x45, 70 periods or 116.7 ns at 600 MHz).\n\nUnit: WDT clock periods\n\nLimits: All encodings are valid, but the 26 MHz SoC reset controller needs 0x45 or more; a write during an active pulse affects only a later pulse."
-        },
-        {
           "name": "reserved",
-          "bits": "[31:16]",
+          "bits": "[31:4]",
           "type": "ro",
           "reset": "0x0",
           "description": ""
@@ -84,14 +77,7 @@
           "bits": "[2]",
           "type": "rw",
           "reset": "0x0",
-          "description": "Watchdog enable starts or stops timeout counting independently from interrupt masking.\n\nUsage: Program the load, pulse width, and reset response first. Clear to stop and reload the counter; set to begin a fresh interval.\n\nValues:\n0x0 Watchdog counting disabled (reset value);\n0x1 Watchdog counting enabled.\n\nUnit: none\n\nLimits: Disabling clears the pending state but preserves raw IRQ causes; an active reset pulse completes."
-        },
-        {
-          "name": "reserved",
-          "bits": "[7:4]",
-          "type": "ro",
-          "reset": "0x0",
-          "description": ""
+          "description": "Watchdog enable starts or stops timeout counting independently from interrupt masking.\n\nUsage: Program the load and reset response first. Clear to stop and reload the counter; set to begin a fresh interval.\n\nValues:\n0x0 Watchdog counting disabled (reset value);\n0x1 Watchdog counting enabled.\n\nUnit: none\n\nLimits: Disabling clears the pending state but preserves raw IRQ causes; an active reset request stays high until the WDT is reset."
         },
         {
           "name": "reserved",
@@ -105,7 +91,7 @@
           "bits": "[0]",
           "type": "rw",
           "reset": "0x1",
-          "description": "Reset enable permits a second unserviced real timeout to start the programmed reset pulse.\n\nUsage: Set or clear while WDT_EN is zero when changing reset policy. IRQ enable does not affect this control.\n\nValues:\n0x0 Second-timeout reset disabled;\n0x1 Second-timeout reset enabled (reset value).\n\nUnit: none\n\nLimits: A reset pulse already in progress completes if this field is cleared."
+          "description": "Reset enable permits a second unserviced real timeout to raise the reset request.\n\nUsage: Set or clear while WDT_EN is zero when changing reset policy. IRQ enable does not affect this control.\n\nValues:\n0x0 Second-timeout reset disabled;\n0x1 Second-timeout reset enabled (reset value).\n\nUnit: none\n\nLimits: A reset request that is already high stays high if this field is cleared."
         }
       ]
     },
@@ -196,7 +182,7 @@
     {
       "name": "wd_dbg_stat",
       "offset": "0x1020",
-      "description": "Watchdog debug-status register. Mirrors the configured counter halt control.",
+      "description": "Watchdog debug-status register. Reports the halt control, the internal pending state and the write-lock state.",
       "fields": [
         {
           "name": "dbg_stat",
@@ -204,6 +190,41 @@
           "type": "ro",
           "reset": "0x0",
           "description": "Debug status reports the DBGEN control value and does not sense processor debug mode.\n\nUsage: Read to confirm whether the watchdog counter halt control is configured.\n\nValues:\n0x0 DBGEN clear (reset value);\n0x1 DBGEN set and counter halted.\n\nUnit: none\n\nLimits: No live processor-debug input is present."
+        },
+        {
+          "name": "timeout_pending",
+          "bits": "[1]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Pending status reports a real timeout that software has not serviced yet.\n\nUsage: Read together with wd_irq_raw. Raw set with pending clear means an injected cause, or a real cause kept after WDT_EN was cleared.\n\nValues:\n0x0 No real timeout pending (reset value);\n0x1 Real timeout pending.\n\nUnit: none\n\nLimits: While it is set, the next expiration requests a reset if RESEN is set."
+        },
+        {
+          "name": "locked",
+          "bits": "[2]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Lock status reports whether writes to the configuration registers are rejected.\n\nUsage: Read before a configuration write, or to diagnose PSLVERR. The lock itself is controlled outside this IP.\n\nValues:\n0x0 Configuration writes accepted (reset value);\n0x1 Configuration writes rejected.\n\nUnit: none\n\nLimits: The value is synchronized separately from the write check and can differ from it for a few cycles after a change."
+        },
+        {
+          "name": "reserved",
+          "bits": "[31:3]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "wd_cnt_rld",
+      "offset": "0x1024",
+      "description": "Watchdog counter-reload register. Reloads the counter from LOAD without changing the configuration.",
+      "fields": [
+        {
+          "name": "reload",
+          "bits": "[0]",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Reload command restarts the timeout interval from the value stored in LOAD.\n\nUsage: Write one before each interval ends. The write is accepted while the WDT is locked and does not acknowledge an existing raw cause or pending state.\n\nValues:\n0x0 No effect;\n0x1 Reload the counter from LOAD.\n\nUnit: none\n\nLimits: Reads return zero. It has no effect after a reset request."
         },
         {
           "name": "reserved",

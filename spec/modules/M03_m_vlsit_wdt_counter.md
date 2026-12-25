@@ -15,7 +15,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Module | `m_vlsit_wdt_counter` |
 | Parent and instance names | `m_vlsit_wdt_core` / `u_vlsit_wdt_counter` |
 | Purpose | Holds, reloads or decrements the 32-bit watchdog counter |
-| TOP requirements implemented | REQ-FUNC-001, REQ-FUNC-002, REQ-FUNC-004, REQ-FUNC-006, REQ-CSR-002 |
+| TOP requirements implemented | REQ-FUNC-001, REQ-FUNC-002, REQ-FUNC-004, REQ-FUNC-006, REQ-CSR-002, REQ-CSR-004 |
 | Clock and reset domains | CLK-WDT with `i_rst_n_wdog` |
 
 ## 2. Features
@@ -23,7 +23,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Feature ID | Feature | Applicability | Requirement |
 |---|---|---|---|
 | MF-01 | 32-bit down-counter with automatic reload | Always | REQ-FUNC-001, REQ-FUNC-003 |
-| MF-02 | Reload by LOAD write or service | Always | REQ-FUNC-001, REQ-CSR-002 |
+| MF-02 | Reload by LOAD write, `wd_cnt_rld` write or service | Always | REQ-FUNC-001, REQ-CSR-002, REQ-CSR-004 |
 | MF-03 | Hold for halt and after a reset request | Always | REQ-FUNC-004, REQ-FUNC-006 |
 
 ## 3. Functions
@@ -42,7 +42,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 
 | Block | Type | Function | State elements | Inputs (from) | Outputs (to) |
 |---|---|---|---|---|---|
-| Reload/hold priority | function | Selects hold, load or count in the order stop, disabled, LOAD strobe, service, halt, zero, decrement | None | Ports, zero detect | Counter register |
+| Reload/hold priority | function | Selects hold, load or count in the order stop, disabled, reload strobe, service, halt, zero, decrement | None | Ports, zero detect | Counter register |
 | Zero detect | function | High when the counter is 0 | None | Counter register | Reload/hold priority |
 | Decrement | function | Counter − 1 | None | Counter register | Counter register |
 | Counter register | function | Stores the count; reset to 0xFFFFFFFF | `reg_count` (32) | Priority, decrement, `i_load_val` | `o_cnt_val`, zero detect, decrement |
@@ -62,7 +62,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | `i_clk_wdog` | input | 1 | clock | WDT | N/A | WDT clock | parent |
 | `i_rst_n_wdog` | input | 1 | reset | WDT | 0 = reset | Active-low asynchronous reset | parent |
 | `i_wdt_en` | input | 1 | level | WDT | 0 | Watchdog enable | CSR |
-| `i_ld_write` | input | 1 | pulse | WDT | 0 | LOAD reload strobe | top event decode |
+| `i_ld_write` | input | 1 | pulse | WDT | 0 | Reload strobe from a `wd_cnt_ld` or `wd_cnt_rld` write | top event decode |
 | `i_service` | input | 1 | pulse | WDT | 0 | Service of a pending timeout | `u_vlsit_wdt_int_rst` |
 | `i_halt` | input | 1 | level | WDT | 0 | DBGEN halt | CSR |
 | `i_cnt_stop` | input | 1 | level | WDT | 0 | Reset requested in this or an earlier cycle | `u_vlsit_wdt_int_rst` |
@@ -102,6 +102,7 @@ None: the next value depends only on the counter and the inputs; see the priorit
 | Register.field | Access | Use in this module |
 |---|---|---|
 | `wd_cnt_ld.load` | rw | Reload value |
+| `wd_cnt_rld.reload` | wo | A write of 1 reaches this module as `i_ld_write` |
 | `wd_cnt_ctrl.wdt_en` | rw | Enable |
 | `wd_cnt_ctrl.dbgen` | rw | Halt |
 | `wd_cnt_val.cnt_val` | ro | Shows `o_cnt_val` |

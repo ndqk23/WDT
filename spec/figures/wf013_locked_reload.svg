@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="818" height="572" viewBox="0 0 818 572" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="20" font-size="14" font-weight="bold">Locked: a write to wd_cnt_ld is rejected, a reload through wd_cnt_rld is accepted</text>
+<line x1="190" y1="32" x2="190" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="226" y1="32" x2="226" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="262" y1="32" x2="262" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="298" y1="32" x2="298" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="334" y1="32" x2="334" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="370" y1="32" x2="370" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="406" y1="32" x2="406" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="442" y1="32" x2="442" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="478" y1="32" x2="478" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="514" y1="32" x2="514" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="550" y1="32" x2="550" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="586" y1="32" x2="586" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="622" y1="32" x2="622" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="658" y1="32" x2="658" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="694" y1="32" x2="694" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="730" y1="32" x2="730" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="766" y1="32" x2="766" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="802" y1="32" x2="802" y2="484" stroke="#ccc" stroke-dasharray="2,3"/>
+<text x="208.0" y="495" font-size="9" fill="#666" text-anchor="middle">0</text>
+<text x="244.0" y="495" font-size="9" fill="#666" text-anchor="middle">1</text>
+<text x="280.0" y="495" font-size="9" fill="#666" text-anchor="middle">2</text>
+<text x="316.0" y="495" font-size="9" fill="#666" text-anchor="middle">3</text>
+<text x="352.0" y="495" font-size="9" fill="#666" text-anchor="middle">4</text>
+<text x="388.0" y="495" font-size="9" fill="#666" text-anchor="middle">5</text>
+<text x="424.0" y="495" font-size="9" fill="#666" text-anchor="middle">6</text>
+<text x="460.0" y="495" font-size="9" fill="#666" text-anchor="middle">7</text>
+<text x="496.0" y="495" font-size="9" fill="#666" text-anchor="middle">8</text>
+<text x="532.0" y="495" font-size="9" fill="#666" text-anchor="middle">9</text>
+<text x="568.0" y="495" font-size="9" fill="#666" text-anchor="middle">10</text>
+<text x="604.0" y="495" font-size="9" fill="#666" text-anchor="middle">11</text>
+<text x="640.0" y="495" font-size="9" fill="#666" text-anchor="middle">12</text>
+<text x="676.0" y="495" font-size="9" fill="#666" text-anchor="middle">13</text>
+<text x="712.0" y="495" font-size="9" fill="#666" text-anchor="middle">14</text>
+<text x="748.0" y="495" font-size="9" fill="#666" text-anchor="middle">15</text>
+<text x="784.0" y="495" font-size="9" fill="#666" text-anchor="middle">16</text>
+<text x="182" y="55" font-size="12" text-anchor="end">i_wdt_pclk</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,58.0 190.0,41.0 208.0,41.0 208.0,58.0 226.0,58.0 226.0,58.0 226.0,41.0 244.0,41.0 244.0,58.0 262.0,58.0 262.0,58.0 262.0,41.0 280.0,41.0 280.0,58.0 298.0,58.0 298.0,58.0 298.0,41.0 316.0,41.0 316.0,58.0 334.0,58.0 334.0,58.0 334.0,41.0 352.0,41.0 352.0,58.0 370.0,58.0 370.0,58.0 370.0,41.0 388.0,41.0 388.0,58.0 406.0,58.0 406.0,58.0 406.0,41.0 424.0,41.0 424.0,58.0 442.0,58.0 442.0,58.0 442.0,41.0 460.0,41.0 460.0,58.0 478.0,58.0 478.0,58.0 478.0,41.0 496.0,41.0 496.0,58.0 514.0,58.0 514.0,58.0 514.0,41.0 532.0,41.0 532.0,58.0 550.0,58.0 550.0,58.0 550.0,41.0 568.0,41.0 568.0,58.0 586.0,58.0 586.0,58.0 586.0,41.0 604.0,41.0 604.0,58.0 622.0,58.0 622.0,58.0 622.0,41.0 640.0,41.0 640.0,58.0 658.0,58.0 658.0,58.0 658.0,41.0 676.0,41.0 676.0,58.0 694.0,58.0 694.0,58.0 694.0,41.0 712.0,41.0 712.0,58.0 730.0,58.0 730.0,58.0 730.0,41.0 748.0,41.0 748.0,58.0 766.0,58.0 766.0,58.0 766.0,41.0 784.0,41.0 784.0,58.0 802.0,58.0"/>
+<text x="182" y="83" font-size="12" text-anchor="end">unlock (synchronized)</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,86.0 802.0,86.0"/>
+<text x="12" y="112" font-size="12" font-style="italic" fill="#333">APB</text>
+<text x="182" y="139" font-size="12" text-anchor="end">i_wdt_apb_psel</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,142.0 226.0,142.0 226.0,142.0 229.0,125.0 298.0,125.0 298.0,125.0 301.0,142.0 334.0,142.0 334.0,142.0 337.0,125.0 766.0,125.0 766.0,125.0 769.0,142.0 802.0,142.0"/>
+<text x="182" y="167" font-size="12" text-anchor="end">i_wdt_apb_penable</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,170.0 262.0,170.0 262.0,170.0 265.0,153.0 298.0,153.0 298.0,153.0 301.0,170.0 370.0,170.0 370.0,170.0 373.0,153.0 766.0,153.0 766.0,153.0 769.0,170.0 802.0,170.0"/>
+<text x="182" y="195" font-size="12" text-anchor="end">i_wdt_apb_pwrite</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,198.0 226.0,198.0 226.0,198.0 229.0,181.0 298.0,181.0 298.0,181.0 301.0,198.0 334.0,198.0 334.0,198.0 337.0,181.0 766.0,181.0 766.0,181.0 769.0,198.0 802.0,198.0"/>
+<text x="182" y="223" font-size="12" text-anchor="end">i_wdt_apb_paddr</text>
+<polygon points="190,217.5 193,209 223,209 226,217.5 223,226 193,226" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+<polygon points="226,217.5 229,209 295,209 298,217.5 295,226 229,226" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="262.0" y="221.5" font-size="11.0" text-anchor="middle">wd_cnt_ld</text>
+<polygon points="298,217.5 301,209 331,209 334,217.5 331,226 301,226" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+<polygon points="334,217.5 337,209 763,209 766,217.5 763,226 337,226" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="550.0" y="221.5" font-size="11.0" text-anchor="middle">wd_cnt_rld</text>
+<polygon points="766,217.5 769,209 799,209 802,217.5 799,226 769,226" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+<text x="182" y="251" font-size="12" text-anchor="end">i_wdt_apb_pwdata</text>
+<polygon points="190,245.5 193,237 223,237 226,245.5 223,254 193,254" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+<polygon points="226,245.5 229,237 295,237 298,245.5 295,254 229,254" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="262.0" y="249.5" font-size="11.0" text-anchor="middle">NEW</text>
+<polygon points="298,245.5 301,237 331,237 334,245.5 331,254 301,254" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+<polygon points="334,245.5 337,237 763,237 766,245.5 763,254 337,254" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="550.0" y="249.5" font-size="11.0" text-anchor="middle">1</text>
+<polygon points="766,245.5 769,237 799,237 802,245.5 799,254 769,254" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+<text x="182" y="279" font-size="12" text-anchor="end">w_apb_reject</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,282.0 226.0,282.0 226.0,282.0 229.0,265.0 298.0,265.0 298.0,265.0 301.0,282.0 802.0,282.0"/>
+<text x="182" y="307" font-size="12" text-anchor="end">o_wdt_apb_pready</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,310.0 262.0,310.0 262.0,310.0 265.0,293.0 298.0,293.0 298.0,293.0 301.0,310.0 730.0,310.0 730.0,310.0 733.0,293.0 766.0,293.0 766.0,293.0 769.0,310.0 802.0,310.0"/>
+<text x="182" y="335" font-size="12" text-anchor="end">o_wdt_apb_pslverr</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,338.0 262.0,338.0 262.0,338.0 265.0,321.0 370.0,321.0 370.0,321.0 373.0,338.0 802.0,338.0"/>
+<text x="12" y="364" font-size="12" font-style="italic" fill="#333">WDT domain (flops change at mid-cycle)</text>
+<text x="182" y="391" font-size="12" text-anchor="end">w_wr_en = commit</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,394.0 406.0,394.0 406.0,394.0 409.0,377.0 442.0,377.0 442.0,377.0 445.0,394.0 802.0,394.0"/>
+<text x="182" y="419" font-size="12" text-anchor="end">w_ld_strobe</text>
+<polyline fill="none" stroke="#000" stroke-width="1.5" points="190.0,422.0 442.0,422.0 442.0,422.0 445.0,405.0 478.0,405.0 478.0,405.0 481.0,422.0 802.0,422.0"/>
+<text x="182" y="447" font-size="12" text-anchor="end">wd_cnt_ld.load</text>
+<polygon points="190,441.5 193,433 799,433 802,441.5 799,450 193,450" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="496.0" y="445.5" font-size="11.0" text-anchor="middle">12</text>
+<text x="182" y="475" font-size="12" text-anchor="end">o_cnt_val</text>
+<polygon points="190,469.5 193,461 223,461 226,469.5 223,478 193,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="208.0" y="473.5" font-size="11.0" text-anchor="middle">10</text>
+<polygon points="226,469.5 229,461 259,461 262,469.5 259,478 229,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="244.0" y="473.5" font-size="11.0" text-anchor="middle">9</text>
+<polygon points="262,469.5 265,461 295,461 298,469.5 295,478 265,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="280.0" y="473.5" font-size="11.0" text-anchor="middle">8</text>
+<polygon points="298,469.5 301,461 331,461 334,469.5 331,478 301,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="316.0" y="473.5" font-size="11.0" text-anchor="middle">7</text>
+<polygon points="334,469.5 337,461 367,461 370,469.5 367,478 337,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="352.0" y="473.5" font-size="11.0" text-anchor="middle">6</text>
+<polygon points="370,469.5 373,461 403,461 406,469.5 403,478 373,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="388.0" y="473.5" font-size="11.0" text-anchor="middle">5</text>
+<polygon points="406,469.5 409,461 439,461 442,469.5 439,478 409,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="424.0" y="473.5" font-size="11.0" text-anchor="middle">4</text>
+<polygon points="442,469.5 445,461 475,461 478,469.5 475,478 445,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="460.0" y="473.5" font-size="11.0" text-anchor="middle">3</text>
+<polygon points="478,469.5 481,461 511,461 514,469.5 511,478 481,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="496.0" y="473.5" font-size="11.0" text-anchor="middle">12</text>
+<polygon points="514,469.5 517,461 547,461 550,469.5 547,478 517,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="532.0" y="473.5" font-size="11.0" text-anchor="middle">11</text>
+<polygon points="550,469.5 553,461 583,461 586,469.5 583,478 553,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="568.0" y="473.5" font-size="11.0" text-anchor="middle">10</text>
+<polygon points="586,469.5 589,461 619,461 622,469.5 619,478 589,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="604.0" y="473.5" font-size="11.0" text-anchor="middle">9</text>
+<polygon points="622,469.5 625,461 655,461 658,469.5 655,478 625,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="640.0" y="473.5" font-size="11.0" text-anchor="middle">8</text>
+<polygon points="658,469.5 661,461 691,461 694,469.5 691,478 661,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="676.0" y="473.5" font-size="11.0" text-anchor="middle">7</text>
+<polygon points="694,469.5 697,461 727,461 730,469.5 727,478 697,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="712.0" y="473.5" font-size="11.0" text-anchor="middle">6</text>
+<polygon points="730,469.5 733,461 763,461 766,469.5 763,478 733,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="748.0" y="473.5" font-size="11.0" text-anchor="middle">5</text>
+<polygon points="766,469.5 769,461 799,461 802,469.5 799,478 769,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="784.0" y="473.5" font-size="11.0" text-anchor="middle">4</text>
+<text x="12" y="514" font-size="11" fill="#333">The lock protects the configuration only. Transfer 1 would change LOAD and is rejected with PSLVERR. Transfer 2 writes 1 to</text>
+<text x="12" y="530" font-size="11" fill="#333">wd_cnt_rld.reload: it commits in cycle 6, the reload strobe is high in cycle 7 and the counter shows LOAD (12) in cycle 8. LOAD</text>
+<text x="12" y="546" font-size="11" fill="#333">does not change. WDT-domain rows are drawn on the APB cycle grid; the real edges are at an unknown phase, so one more wait cycle</text>
+<text x="12" y="562" font-size="11" fill="#333">is possible.</text>
+</svg>

@@ -36,7 +36,7 @@
 <text x="1971.0" y="468.0" text-anchor="middle">Service</text>
 <text x="1971.0" y="490.0" text-anchor="middle">o_service</text>
 <text x="1971.0" y="369.0" text-anchor="middle">Reset request</text>
-<text x="1971.0" y="391.0" text-anchor="middle">o_rst_set, o_cnt_stop</text>
+<text x="1971.0" y="391.0" text-anchor="middle">o_wdogres, o_cnt_stop</text>
 <text x="1971.0" y="271.0" text-anchor="middle">Raw set</text>
 <text x="1971.0" y="293.0" text-anchor="middle">o_raw_set</text>
 <text x="1971.0" y="566.0" text-anchor="middle">Interrupt</text>
@@ -81,6 +81,10 @@
 <text x="1807.5" y="275.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">set pulse</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="620.8,482.4 826.5,561.0 1661.5,561.0 1901.0,568.8 1911.2,569.1"/>
 <text x="1237.5" y="557.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">registered</text>
+<polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="800,402.5 800,600 1661.5,612 1912,632"/>
+<text x="1237.5" y="602.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">pending</text>
+<text x="1978" y="627" text-anchor="middle">Pending status</text>
+<text x="1978" y="649" text-anchor="middle">o_pending</text>
 <text x="441.0" y="155.0" font-weight="bold" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">m_vlsit_wdt_int_rst</text>
 <rect x="24" y="675.0" width="44" height="22" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="8,5"/><text x="78" y="691.0" font-size="15">function block</text>
 <rect x="204" y="675.0" width="44" height="22" fill="#fff" stroke="#000" stroke-width="2"/><text x="258" y="691.0" font-size="15">module instance</text>

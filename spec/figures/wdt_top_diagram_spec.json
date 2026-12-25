@@ -74,7 +74,7 @@
     {
       "src": "t",
       "dst": "rs",
-      "label": "reset pulse"
+      "label": "reset request"
     }
   ],
   "note": "The wrapper holds port naming and fixed parameters only."

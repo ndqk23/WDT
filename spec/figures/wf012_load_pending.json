@@ -46,16 +46,16 @@
     [
       "Reset",
       {
-        "name": "o_rst_set",
+        "name": "w_rst_set",
         "wave": "0......10......"
       },
       {
         "name": "o_wdt_rst",
-        "wave": "0.......1.0...."
+        "wave": "0.......1......"
       }
     ]
   ],
   "foot": {
-    "text": "The LOAD write in cycle 1 restarts the interval, but raw and pending stay 1. The next expiration, in cycle 7, therefore requests a reset without a new interrupt edge. Only W1C of wd_irq_raw.timeout acknowledges the first timeout."
+    "text": "The LOAD write in cycle 1 restarts the interval, but raw and pending stay 1. The next expiration, in cycle 7, therefore requests a reset without a new interrupt edge. A write to wd_cnt_rld behaves in the same way. o_wdt_rst stays 1 until i_wdt_rst_n is asserted (not shown). Only W1C of wd_irq_raw.timeout acknowledges the first timeout."
   }
 }

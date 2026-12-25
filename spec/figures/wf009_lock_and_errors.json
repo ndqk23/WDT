@@ -1,6 +1,6 @@
 {
   "head": {
-    "text": "Locked write and invalid addresses return PSLVERR; an unlocked write is accepted"
+    "text": "Locked configuration write and invalid addresses return PSLVERR; an unlocked write is accepted"
   },
   "signal": [
     {
@@ -9,11 +9,11 @@
     },
     {
       "name": "i_wdt_other_unlock",
-      "wave": "0.....1................."
+      "wave": "0.1....................."
     },
     {
       "name": "unlock (synchronized)",
-      "wave": "0.......1..............."
+      "wave": "0...1..................."
     },
     [
       "APB",
@@ -35,7 +35,7 @@
         "data": [
           "wd_cnt_ctrl",
           "0x0001",
-          "0x1024",
+          "0x1028",
           "wd_cnt_ctrl"
         ]
       },
@@ -65,6 +65,6 @@
     ]
   ],
   "foot": {
-    "text": "Transfer 1 writes while locked, transfer 2 uses a misaligned and transfer 3 an unmapped address. All three are rejected in the SETUP phase, without a wait cycle and without a register change. Transfer 4 starts after unlock is synchronized and is accepted. PSLVERR is valid only while PSEL, PENABLE and PREADY are high; the CSR holds its last value between transfers."
+    "text": "Transfer 1 writes a configuration register while locked. Transfers 2 (misaligned) and 3 (unmapped) start after unlock is synchronized, so only their address is wrong. All three are rejected in the SETUP phase, without a wait cycle and without a register change. Transfer 4 is accepted. PSLVERR is valid only while PSEL, PENABLE and PREADY are high; the CSR holds its last value between transfers."
   }
 }

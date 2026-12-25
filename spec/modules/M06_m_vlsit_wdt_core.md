@@ -14,8 +14,8 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 |---|---|
 | Module | `m_vlsit_wdt_core` |
 | Parent and instance names | `m_vlsit_wdt_top` / `u_vlsit_wdt_core` |
-| Purpose | Structural module that connects the counter, the timeout logic and the pulse generator |
-| TOP requirements implemented | REQ-FUNC-001 to REQ-FUNC-006, REQ-IRQ-001, REQ-IRQ-002, REQ-CSR-002, REQ-CSR-003, through its children |
+| Purpose | Structural module that connects the counter and the timeout logic |
+| TOP requirements implemented | REQ-FUNC-001 to REQ-FUNC-006, REQ-IRQ-001, REQ-IRQ-002, REQ-CSR-002, REQ-CSR-003, REQ-CSR-004, REQ-OBS-002, through its children |
 | Clock and reset domains | CLK-WDT with `i_rst_n_wdog` |
 
 ## 2. Features
@@ -28,7 +28,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 
 | Function ID | Function | Trigger | Observable result | Latency (cycles) | Requirement |
 |---|---|---|---|---|---|
-| MFN-01 | Timeout chain | Counter reaches 0 | Raw set, interrupt or reset pulse | See M04 and M05 | REQ-FUNC-003, REQ-FUNC-004 |
+| MFN-01 | Timeout chain | Counter reaches 0 | Raw set, interrupt or reset request | See M04 | REQ-FUNC-003, REQ-FUNC-004 |
 | MFN-02 | Reload feedback | Service or reset request | Counter reloads or stops in the same cycle | 0 | REQ-CSR-002, REQ-FUNC-004 |
 
 ## 4. Architecture
@@ -38,8 +38,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Block | Type | Function | State elements | Inputs (from) | Outputs (to) |
 |---|---|---|---|---|---|
 | u_vlsit_wdt_counter | instance (`m_vlsit_wdt_counter`) | 32-bit down-counter | See M03 | Ports, `u_vlsit_wdt_int_rst` | `u_vlsit_wdt_int_rst`, `o_cnt_val` |
-| u_vlsit_wdt_int_rst | instance (`m_vlsit_wdt_int_rst`) | Timeout, interrupt, reset request | See M04 | Ports, `u_vlsit_wdt_counter` | `u_vlsit_wdt_counter`, `u_vlsit_wdt_rst_pulse`, ports |
-| u_vlsit_wdt_rst_pulse | instance (`m_vlsit_wdt_rst_pulse`) | Reset pulse | See M05 | `u_vlsit_wdt_int_rst`, `i_pulse_m1` | `o_wdogres` |
+| u_vlsit_wdt_int_rst | instance (`m_vlsit_wdt_int_rst`) | Timeout, interrupt, reset request | See M04 | Ports, `u_vlsit_wdt_counter` | `u_vlsit_wdt_counter`, ports |
 
 ### 4.2 Block diagram
 
@@ -55,7 +54,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 |---|---|---|---|---|---|---|---|
 | `i_clk_wdog` | input | 1 | clock | WDT | N/A | WDT clock | parent |
 | `i_rst_n_wdog` | input | 1 | reset | WDT | 0 = reset | Active-low asynchronous reset | parent |
-| `i_ld_write` | input | 1 | pulse | WDT | 0 | LOAD reload strobe | counter, timeout logic |
+| `i_ld_write` | input | 1 | pulse | WDT | 0 | Reload strobe from a `wd_cnt_ld` or `wd_cnt_rld` write | counter, timeout logic |
 | `i_raw_w1c` | input | 1 | pulse | WDT | 0 | Raw W1C strobe | timeout logic |
 | `i_halt` | input | 1 | level | WDT | 0 | DBGEN halt | counter, timeout logic |
 | `i_wdt_en` | input | 1 | level | WDT | 0 | Watchdog enable | counter, timeout logic |
@@ -63,20 +62,20 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | `i_irq_en` | input | 1 | level | WDT | 0 | Interrupt enable | timeout logic |
 | `i_irq_raw` | input | 1 | level | WDT | 0 | Raw cause | timeout logic |
 | `i_irq_inj` | input | 1 | level | WDT | 0 | Injection field | timeout logic |
-| `i_pulse_m1` | input | 8 | data | WDT | 0x45 | Pulse width minus one | pulse generator |
 | `i_load_val` | input | 32 | data | WDT | 0xFFFFFFFF | LOAD value | counter |
 | `o_cnt_val` | output | 32 | data | WDT | 0xFFFFFFFF | Counter value | CSR |
 | `o_raw_set` | output | 1 | pulse | WDT | 0 | Hardware set of the raw cause | CSR |
+| `o_pending` | output | 1 | level | WDT | 0 | Pending state | CSR |
 | `o_int_wdog` | output | 1 | level | WDT | 0 | Interrupt | parent |
-| `o_wdogres` | output | 1 | pulse | WDT | 0 | Reset pulse | parent |
+| `o_wdogres` | output | 1 | level | WDT | 0 | Reset request | parent |
 
 ### 5.2 Interface groups and protocol
 
 | Group | Ports | Protocol | Defined in |
 |---|---|---|---|
-| CSR control | `i_wdt_en`, `i_halt`, `i_resen`, `i_irq_*`, `i_pulse_m1`, `i_load_val` | Synchronous register outputs | TOP 11.3 |
+| CSR control | `i_wdt_en`, `i_halt`, `i_resen`, `i_irq_*`, `i_load_val` | Synchronous register outputs | TOP 11.3 |
 | Write events | `i_ld_write`, `i_raw_w1c` | One-cycle pulses | TOP 11.3 |
-| Status and outputs | `o_cnt_val`, `o_raw_set`, `o_int_wdog`, `o_wdogres` | Synchronous to CLK-WDT | TOP 10.4 |
+| Status and outputs | `o_cnt_val`, `o_raw_set`, `o_pending`, `o_int_wdog`, `o_wdogres` | Synchronous to CLK-WDT | TOP 10.4 |
 
 ## 6. Parameters
 
@@ -93,13 +92,13 @@ None: structural module.
 | WF ID | Function | Scenario | Figure |
 |---|---|---|---|
 | MWF-01 | MFN-01 | First timeout | [wf005_first_timeout_irq](../figures/wf005_first_timeout_irq.svg) |
-| MWF-02 | MFN-01 | Second timeout and pulse | [wf007_second_timeout_reset](../figures/wf007_second_timeout_reset.svg) |
+| MWF-02 | MFN-01 | Second timeout and reset request | [wf007_second_timeout_reset](../figures/wf007_second_timeout_reset.svg) |
 | MWF-03 | MFN-02 | Service | [wf006_clear_interrupt](../figures/wf006_clear_interrupt.svg) |
 | MWF-04 | MFN-02 | Service in the expiration cycle | [wf011_w1c_second_expiry](../figures/wf011_w1c_second_expiry.svg) |
 
 ## 9. Registers used
 
-The core uses register outputs of the CSR only; the fields are listed in M03, M04 and M05.
+The core uses register outputs of the CSR only; the fields are listed in M03 and M04.
 
 ## 10. PPA
 
@@ -107,7 +106,7 @@ The core uses register outputs of the CSR only; the fields are listed in M03, M0
 |---|---|---|---|---|
 | CLK-WDT | 600 MHz | 12 levels | Counter → timeout logic → counter: 12 levels, crosses two child modules | At the limit; keep the core as one synthesis group so that the path can be optimized across the children |
 
-Area estimate: 45 flip-flops in the three children.
+Area estimate: 36 flip-flops in the two children.
 
 ## 11. Reset, errors and corner cases
 

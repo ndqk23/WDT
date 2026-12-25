@@ -9,7 +9,7 @@ README này dẫn tới các tài liệu đặc tả chính và giải thích ch
 ## Key specification documents / Tài liệu đặc tả chính
 
 - [VLSIT_WDT_HDS.md](VLSIT_WDT_HDS.md) — Primary Hardware Design Specification (HDS) describing architecture, interfaces, registers, and behavior. / Đặc tả thiết kế phần cứng (HDS) chính, mô tả kiến trúc, giao tiếp, thanh ghi và hành vi.
-- `modules/` — Six module specifications (M01 to M06), one per written module. / Sáu đặc tả module (M01 đến M06), mỗi module tự viết có một file.
+- `modules/` — Five module specifications (M01 to M04 and M06), one per written module; M05 is not used. / Năm đặc tả module (M01 đến M04 và M06), mỗi module tự viết có một file; không dùng số M05.
 - [WDT_RTL_Naming_Rule.md](WDT_RTL_Naming_Rule.md) — Naming rule v1.1. / Quy tắc đặt tên v1.1.
 - `../archive/spec_v2.0/` — Files replaced by HDS v2.1. / Các file đã được thay bởi HDS v2.1.
 - `FTEL_CDC_WDT_Hardware_Design_Specification_v1.2.docx.pdf` — Legacy specification; the file is not present in this directory. / Đặc tả cũ; file hiện không có trong thư mục này.
@@ -24,7 +24,7 @@ README này dẫn tới các tài liệu đặc tả chính và giải thích ch
 - [figures/wdt_top_diagram.drawio](figures/wdt_top_diagram.drawio) — Editable block or architecture diagram. / Sơ đồ khối hoặc kiến trúc có thể chỉnh sửa.
 - [figures/wdt_top_function_diagram.drawio](figures/wdt_top_function_diagram.drawio) — Editable block or architecture diagram. / Sơ đồ khối hoặc kiến trúc có thể chỉnh sửa.
 - [figures/wdt_core_diagram.drawio](figures/wdt_core_diagram.drawio) — Editable block or architecture diagram. / Sơ đồ khối hoặc kiến trúc có thể chỉnh sửa.
-- `figures/` contains 12 waveforms (JSON and SVG) and 7 block diagrams (draw.io, SVG and JSON data). / `figures/` có 12 waveform (JSON và SVG) và 7 sơ đồ khối (draw.io, SVG và dữ liệu JSON).
+- `figures/` contains 13 waveforms (JSON and SVG) and 6 block diagrams (draw.io, SVG and JSON data). / `figures/` có 13 waveform (JSON và SVG) và 6 sơ đồ khối (draw.io, SVG và dữ liệu JSON).
 
 ## Other important directories / Thư mục quan trọng khác
 

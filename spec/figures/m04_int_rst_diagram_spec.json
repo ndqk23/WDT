@@ -83,7 +83,7 @@
     {
       "key": "orr",
       "line1": "Reset request",
-      "line2": "o_rst_set, o_cnt_stop",
+      "line2": "o_wdogres, o_cnt_stop",
       "block_type": "port"
     },
     {
@@ -96,6 +96,12 @@
       "key": "oi",
       "line1": "Interrupt",
       "line2": "o_int_wdog",
+      "block_type": "port"
+    },
+    {
+      "key": "op",
+      "line1": "Pending status",
+      "line2": "o_pending",
       "block_type": "port"
     }
   ],
@@ -199,6 +205,11 @@
       "src": "iout",
       "dst": "oi",
       "label": "registered"
+    },
+    {
+      "src": "pend",
+      "dst": "op",
+      "label": "pending"
     }
   ],
   "note": "Clock and reset are not drawn: all blocks use i_clk_wdog / i_rst_n_wdog."
