@@ -16,8 +16,8 @@
     },
     {
       "key": "ev",
-      "line1": "Write events",
-      "line2": "i_ld_write, i_raw_w1c",
+      "line1": "Write events: i_ld_write",
+      "line2": "i_raw_w1c, i_rst_w1c",
       "block_type": "port"
     },
     {
@@ -82,8 +82,8 @@
     },
     {
       "key": "orr",
-      "line1": "Reset request",
-      "line2": "o_wdogres, o_cnt_stop",
+      "line1": "Request: o_wdogres, o_cnt_stop",
+      "line2": "o_rst_set, o_rst_clr",
       "block_type": "port"
     },
     {
@@ -174,7 +174,7 @@
     {
       "src": "rreq",
       "dst": "orr",
-      "label": "request, stop"
+      "label": "request, stop, set, clear"
     },
     {
       "src": "rreq",
@@ -210,6 +210,16 @@
       "src": "pend",
       "dst": "op",
       "label": "pending"
+    },
+    {
+      "src": "ev",
+      "dst": "rreq",
+      "label": "request W1C"
+    },
+    {
+      "src": "rreq",
+      "dst": "pend",
+      "label": "clear"
     }
   ],
   "note": "Clock and reset are not drawn: all blocks use i_clk_wdog / i_rst_n_wdog."

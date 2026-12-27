@@ -135,7 +135,7 @@
     {
       "src": "ev",
       "dst": "core",
-      "label": "load strobe, raw W1C"
+      "label": "reload, W1C strobes"
     },
     {
       "src": "csr",
@@ -145,7 +145,7 @@
     {
       "src": "core",
       "dst": "csr",
-      "label": "count, raw set, pending"
+      "label": "count, set events, pending"
     },
     {
       "src": "csr",

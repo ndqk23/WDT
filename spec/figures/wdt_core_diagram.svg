@@ -4,8 +4,8 @@
 <rect x="437.0" y="104.0" width="1020.0" height="217.0" fill="none" stroke="#000" stroke-width="2"/>
 <text x="152.5" y="61.0" text-anchor="middle">CSR control</text>
 <text x="152.5" y="83.0" text-anchor="middle">load, wdt_en, dbgen</text>
-<text x="152.5" y="262.0" text-anchor="middle">Write events</text>
-<text x="152.5" y="284.0" text-anchor="middle">i_ld_write, i_raw_w1c</text>
+<text x="152.5" y="262.0" text-anchor="middle">Write events: i_ld_write</text>
+<text x="152.5" y="284.0" text-anchor="middle">i_raw_w1c, i_rst_w1c</text>
 <text x="152.5" y="405.0" text-anchor="middle">IRQ and reset control</text>
 <text x="152.5" y="427.0" text-anchor="middle">irq_raw, irq_en, irq_inj, resen</text>
 <rect x="471.0" y="168.5" width="203.0" height="61.0" fill="#fff" stroke="#000" stroke-width="2"/>
@@ -16,8 +16,8 @@
 <text x="983.0" y="264.0" text-anchor="middle">(m_vlsit_wdt_int_rst)</text>
 <text x="1639.5" y="48.0" text-anchor="middle">Count</text>
 <text x="1639.5" y="70.0" text-anchor="middle">o_cnt_val[31:0]</text>
-<text x="1682" y="146.0" text-anchor="middle">Interrupt, cause and pending</text>
-<text x="1682" y="168.0" text-anchor="middle">o_int_wdog, o_raw_set, o_pending</text>
+<text x="1682" y="146.0" text-anchor="middle">Interrupt, pending, set events</text>
+<text x="1682" y="168.0" text-anchor="middle">o_int_wdog, o_pending, o_*_set</text>
 <text x="1639.5" y="251.0" text-anchor="middle">Reset request</text>
 <text x="1639.5" y="273.0" text-anchor="middle">o_wdogres</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="244.7,95.0 465.5,165.3 475.4,168.4"/>
@@ -27,7 +27,7 @@
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="251.2,251.1 460.8,217.0 470.7,215.4"/>
 <text x="371.5" y="219.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">load strobe</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="251.1,266.8 674.0,266.0 854.0,262.0 876.9,259.3 887.0,258.1"/>
-<text x="572.5" y="262.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">load strobe, W1C</text>
+<text x="572.5" y="262.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">load strobe, W1C strobes</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="281.2,385.6 854.0,276.0 876.9,270.8 887.0,268.5"/>
 <text x="572.5" y="307.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">raw, en, inj, resen</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="674.2,185.2 1554.8,64.5 1564.9,63.1"/>
@@ -35,9 +35,9 @@
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="650.4,229.5 707.0,252.0 854.0,252.0 876.9,251.1 887.0,250.7"/>
 <text x="780.5" y="248.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">o_cnt_val</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="1079.3,229.1 1208.0,205.0 1523.5,165.4 1533.7,164.1"/>
-<text x="1315.5" y="171.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">interrupt, raw set, pending</text>
+<text x="1315.5" y="171.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">interrupt, pending, set events</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="887.0,233.6 854.0,229.0 684.4,210.9 674.4,209.8"/>
-<text x="780.5" y="210.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">o_service, o_cnt_stop</text>
+<text x="780.5" y="210.5" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">service, stop, request clear</text>
 <polyline fill="none" stroke="#000" stroke-width="1.8" marker-end="url(#a)" points="1079.2,253 1550,256 1578.5,256"/>
 <text x="1315.5" y="251" text-anchor="middle" font-size="15" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">reset request, held</text>
 <text x="447.0" y="127.0" font-weight="bold" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">m_vlsit_wdt_core</text>

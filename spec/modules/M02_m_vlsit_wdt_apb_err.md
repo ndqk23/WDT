@@ -6,7 +6,7 @@ revision: "0.1"
 
 # M02. m_vlsit_wdt_apb_err module specification
 
-This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and describes the target, not the supplied RTL. Status: draft for user review.
+This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and describes the target, not the supplied RTL. Status: approved with HDS v2.1, 2026-12-27.
 
 ## 1. Overview
 
@@ -30,7 +30,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Function ID | Function | Trigger | Observable result | Latency (cycles) | Requirement |
 |---|---|---|---|---|---|
 | MFN-01 | Alignment check | PADDR bits [1:0] are not 0 | `o_err` = 1 | 0 | REQ-ERR-001 |
-| MFN-02 | Map check | Address is not 0x0000 and not in 0x1004 to 0x1024 | `o_err` = 1 | 0 | REQ-ERR-001 |
+| MFN-02 | Map check | Address is not 0x0000 and not in 0x1004 to 0x1028 | `o_err` = 1 | 0 | REQ-ERR-001 |
 
 ## 4. Architecture
 
@@ -39,7 +39,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Block | Type | Function | State elements | Inputs (from) | Outputs (to) |
 |---|---|---|---|---|---|
 | Alignment check | function | OR of `i_paddr[1:0]` | None | `i_paddr` | Error merge |
-| Map range check | function | Compares with 0x0000 and the range 0x1004 to 0x1024 | None | `i_paddr` | Error merge |
+| Map range check | function | Compares with 0x0000 and the range 0x1004 to 0x1028 | None | `i_paddr` | Error merge |
 | Error merge | function | OR of both checks | None | Both checks | `o_err` |
 
 ### 4.2 Block diagram
@@ -93,7 +93,7 @@ Area estimate: no flip-flop; fewer than 50 gates.
 ## 11. Reset, errors and corner cases
 
 - `o_err` may change at any time between transfers; it has a meaning only in the SETUP phase.
-- 0x0002 is misaligned, 0x1000 is unmapped, 0x1024 (`wd_cnt_rld`) is the last valid address and 0x1028 is unmapped.
+- 0x0002 is misaligned, 0x1000 is unmapped, 0x1028 (`wd_rst_req`) is the last valid address and 0x102C is unmapped.
 - The check does not depend on the direction or on the write data.
 
 ## 12. Verification notes

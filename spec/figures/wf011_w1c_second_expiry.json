@@ -1,6 +1,6 @@
 {
   "head": {
-    "text": "W1C phải commit sau timeout đầu tiên, và chậm nhất là trong đúng cycle counter về 0 lần thứ hai."
+    "text": "W1C must commit after the first timeout, and no later than the cycle in which the counter reaches 0 for the second time"
   },
   "signal": [
     {

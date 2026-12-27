@@ -10,8 +10,8 @@
     },
     {
       "key": "ev",
-      "line1": "Write events",
-      "line2": "i_ld_write, i_raw_w1c",
+      "line1": "Write events: i_ld_write",
+      "line2": "i_raw_w1c, i_rst_w1c",
       "block_type": "port"
     },
     {
@@ -40,8 +40,8 @@
     },
     {
       "key": "oi",
-      "line1": "Interrupt, cause and pending",
-      "line2": "o_int_wdog, o_raw_set, o_pending",
+      "line1": "Interrupt, pending, set events",
+      "line2": "o_int_wdog, o_pending, o_*_set",
       "block_type": "port"
     },
     {
@@ -70,7 +70,7 @@
     {
       "src": "ev",
       "dst": "n",
-      "label": "load strobe, W1C"
+      "label": "load strobe, W1C strobes"
     },
     {
       "src": "irq",
@@ -85,7 +85,7 @@
     {
       "src": "n",
       "dst": "c",
-      "label": "o_service, o_cnt_stop"
+      "label": "service, stop, request clear"
     },
     {
       "src": "c",
@@ -95,7 +95,7 @@
     {
       "src": "n",
       "dst": "oi",
-      "label": "interrupt, raw set, pending"
+      "label": "interrupt, pending, set events"
     },
     {
       "src": "n",

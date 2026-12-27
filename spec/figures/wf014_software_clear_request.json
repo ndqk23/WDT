@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "Software clears the reset request: the WDT restarts without a WDT reset"
+  },
+  "signal": [
+    {
+      "name": "i_wdt_clk",
+      "wave": "p................"
+    },
+    [
+      "Reset request",
+      {
+        "name": "w_rst_set",
+        "wave": "010.............."
+      },
+      {
+        "name": "o_wdt_rst = wd_rst_req.req",
+        "wave": "0.1......0......."
+      },
+      {
+        "name": "i_wdt_rst_n",
+        "wave": "1................"
+      }
+    ],
+    [
+      "Software writes",
+      {
+        "name": "w_raw_w1c",
+        "wave": "0....10.........."
+      },
+      {
+        "name": "w_rst_w1c",
+        "wave": "0.......10......."
+      }
+    ],
+    [
+      "WDT state",
+      {
+        "name": "o_cnt_val",
+        "wave": "==.......========",
+        "data": [
+          "1",
+          "0",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "0",
+          "5",
+          "4"
+        ]
+      },
+      {
+        "name": "timeout_pending",
+        "wave": "1........0.....1."
+      },
+      {
+        "name": "wd_irq_raw.timeout",
+        "wave": "1.....0........1."
+      },
+      {
+        "name": "o_wdt_int",
+        "wave": "1......0........1"
+      }
+    ]
+  ],
+  "foot": {
+    "text": "The second timeout requests a reset in cycle 1 and stops the counter. Software first clears the raw cause (cycle 5), then writes 1 to wd_rst_req.req while the WDT is unlocked (cycle 8). At the next edge o_wdt_rst and pending clear and the counter reloads LOAD (5). A full interval of 6 periods follows; cycle 15 shows a new first timeout. The time between the writes is not to scale. A reset that the SoC has already captured still takes place."
+  }
+}

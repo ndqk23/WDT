@@ -13,8 +13,8 @@
           "name": "major",
           "bits": "[31:16]",
           "type": "ro",
-          "reset": "0x1",
-          "description": "Major version identifies the incompatible feature generation of this watchdog IP.\n\nUsage: Read this field during driver initialization to confirm the supported register programming model.\n\nValues:\n0x0 to 0xFFFF Fixed major version is 0x1 (reset value).\n\nUnit: none\n\nLimits: The value is fixed in hardware."
+          "reset": "0x2",
+          "description": "Major version identifies the incompatible feature generation of this watchdog IP.\n\nUsage: Read this field during driver initialization to confirm the supported register programming model.\n\nValues:\n0x0 to 0xFFFF Fixed major version is 0x2 (reset value); 0x1 identifies the earlier, incompatible register map.\n\nUnit: none\n\nLimits: The value is fixed in hardware."
         },
         {
           "name": "minor",
@@ -225,6 +225,27 @@
           "type": "wo",
           "reset": "0x0",
           "description": "Reload command restarts the timeout interval from the value stored in LOAD.\n\nUsage: Write one before each interval ends. The write is accepted while the WDT is locked and does not acknowledge an existing raw cause or pending state.\n\nValues:\n0x0 No effect;\n0x1 Reload the counter from LOAD.\n\nUnit: none\n\nLimits: Reads return zero. It has no effect after a reset request."
+        },
+        {
+          "name": "reserved",
+          "bits": "[31:1]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "wd_rst_req",
+      "offset": "0x1028",
+      "description": "Watchdog reset-request register. Reports the reset request and lets software clear it.",
+      "fields": [
+        {
+          "name": "req",
+          "bits": "[0]",
+          "type": "w1c",
+          "reset": "0x0",
+          "description": "Request status reads one while the reset request output o_wdt_rst is high.\n\nUsage: Read to check whether the watchdog has requested a reset. Write one to clear the request without a WDT reset; the counter reloads from LOAD, the pending state clears and counting continues if WDT_EN is set.\n\nValues:\n0x0 No reset request (reset value);\n0x1 Reset request active.\n\nUnit: none\n\nLimits: The write is rejected while the WDT is locked. It cannot stop a reset that the SoC reset controller has already captured. The raw cause is not changed."
         },
         {
           "name": "reserved",

@@ -1,5 +1,7 @@
 # WDT RTL Review
 
+> **Historical document.** This review was written for HDS v2.0. Its findings still describe the supplied files in `rtl/`. For the target behavior, use [VLSIT_WDT_HDS.md](VLSIT_WDT_HDS.md) v2.1; section 14.4 lists the required RTL changes. "Target HDS v2.0" in the findings means the archived version.
+
 ## Scope
 
 Reviewed the ten SystemVerilog files in rtl/ and compared the implementation with FTEL_CDC_WDT_Hardware_Design_Specification_v1.2.docx.pdf. The supplied RTL was not changed. The spec records observed behavior; the source PDF remains untouched.
@@ -9,7 +11,7 @@ Reviewed the ten SystemVerilog files in rtl/ and compared the implementation wit
 | ID | Severity | Finding | Evidence / effect |
 |---|---|---|---|
 | WDT-R-01 | High | The v1.2 HDS does not match the supplied RTL snapshot. | Current RTL has CNT_EN at bit 2 separate from INTEN, DBGEN at bit 3, RESDIV at bits 7:4, and a programmable reset-pulse block. The old HDS describes different bit positions/enable behavior and lacks this pulse implementation. Software written from the old map may program the wrong behavior. |
-| WDT-R-02 | High | DBGEN is used as an unconditional counter halt. | m_fpt_wdt_top connects DBGEN directly to core i_halt; there is no live debug-mode input. Setting DBGEN stops the watchdog even when the processor is not in debug. Confirm intended semantics before any RTL change. |
+| WDT-R-02 | High | DBGEN is used as an unconditional counter halt. | m_vlsit_wdt_top connects DBGEN directly to core i_halt; there is no live debug-mode input. Setting DBGEN stops the watchdog even when the processor is not in debug. Confirm intended semantics before any RTL change. |
 | WDT-R-03 | Medium | WD_DBG_STAT is configuration readback, not live debug status. | Top feeds w_dbgen to the CSR status input. Software cannot use it to observe processor debug entry. |
 | WDT-R-04 | Medium | The top-level APB port list is a reduced APB4 profile. | PSTRB and PPROT are absent; PSTRB is internally tied to 4'b1111. Sparse writes and external privilege attributes are unavailable. |
 | WDT-R-05 | Medium | Locked writes are silently ignored. | Register write enables include synchronized unlock, while APB completion does not flag a lock rejection. Firmware can see a completed APB write that had no effect. |

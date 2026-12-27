@@ -6,7 +6,7 @@ revision: "0.1"
 
 # M01. m_vlsit_wdt_top module specification
 
-This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and describes the target, not the supplied RTL. Status: draft for user review.
+This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and describes the target, not the supplied RTL. Status: approved with HDS v2.1, 2026-12-27.
 
 ## 1. Overview
 
@@ -15,7 +15,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Module | `m_vlsit_wdt_top` |
 | Parent and instance names | `m_vlsit_wdt_wrap` / `u_vlsit_wdt_top` |
 | Purpose | Connects the address check, the generated CSR and the watchdog core; holds the logic that the CSR generator cannot provide |
-| TOP requirements implemented | REQ-CSR-001, REQ-CSR-004, REQ-OBS-002, REQ-ERR-001, REQ-IRQ-001, REQ-IF-001, REQ-FUNC-001, REQ-CSR-002 |
+| TOP requirements implemented | REQ-CSR-001, REQ-CSR-004, REQ-CSR-005, REQ-CSR-006, REQ-OBS-002, REQ-ERR-001, REQ-IRQ-001, REQ-IF-001, REQ-FUNC-001, REQ-CSR-002 |
 | Clock and reset domains | CLK-APB with `i_rst_n_apb`; CLK-WDT with `i_rst_n_wdog` |
 
 ## 2. Features
@@ -27,16 +27,18 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | MF-03 | Reload strobe and raw W1C strobe | Always | REQ-FUNC-001, REQ-CSR-002, REQ-CSR-004 |
 | MF-04 | Masked interrupt status | Always | REQ-IRQ-001 |
 | MF-05 | Lock status for `wd_dbg_stat.locked` | Always | REQ-OBS-002 |
+| MF-06 | Request W1C strobe | Always | REQ-CSR-006 |
 
 ## 3. Functions
 
 | Function ID | Function | Trigger | Observable result | Latency (cycles) | Requirement |
 |---|---|---|---|---|---|
-| MFN-01 | Reject | SETUP phase of a configuration write with synchronized unlock low, or of an access with an address error | `w_apb_reject` = 1; PSLVERR, no update, no wait cycle | 0 | REQ-CSR-001, REQ-ERR-001 |
+| MFN-01 | Reject | SETUP phase of a configuration write or a `wd_rst_req` write with synchronized unlock low, or of an access with an address error | `w_apb_reject` = 1; PSLVERR, no update, no wait cycle | 0 | REQ-CSR-001, REQ-ERR-001 |
 | MFN-02 | Reload strobe | Commit to `wd_cnt_ld`, or to `wd_cnt_rld` with PWDATA bit 0 = 1 | `w_ld_strobe` high for one cycle | 1 after the commit | REQ-FUNC-001, REQ-CSR-004 |
 | MFN-03 | Raw W1C strobe | Commit to `wd_irq_raw` with PWDATA bit 0 = 1 | `w_raw_w1c` high in the commit cycle | 0 | REQ-CSR-002 |
 | MFN-04 | Masked status | Raw cause or enable changes | `wd_irq_sts.timeout` = raw AND enable | 0 | REQ-IRQ-001 |
 | MFN-05 | Lock status | Unlock pin changes | `wd_dbg_stat.locked` = NOT unlock, synchronized to CLK-WDT | 2 to 3 | REQ-OBS-002 |
+| MFN-06 | Request W1C strobe | Commit to `wd_rst_req` with PWDATA bit 0 = 1 | `w_rst_w1c` high in the commit cycle | 0 | REQ-CSR-006 |
 
 ## 4. Architecture
 
@@ -45,7 +47,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | Block | Type | Function | State elements | Inputs (from) | Outputs (to) |
 |---|---|---|---|---|---|
 | Reject merge | function | `w_apb_reject` = address error OR (PWRITE AND NOT synchronized unlock AND NOT service address). Service addresses: `wd_irq_raw`, `wd_cnt_rld` | None | APB, `u_vlsit_wdt_apb_err`, `u_vlsit_lib_sync_unlock` | `u_vlsit_wdt_csr` PPROT bit 1 |
-| Register event decode | function | Detects commits to `wd_cnt_ld`, `wd_cnt_rld` and `wd_irq_raw`. Uses PADDR and PWDATA bit 0, held stable by the requester, qualified by `o_reg_wr_en` | `reg_ld_strobe` (1) | `u_vlsit_wdt_csr`, APB | `u_vlsit_wdt_core` |
+| Register event decode | function | Detects commits to `wd_cnt_ld`, `wd_cnt_rld`, `wd_irq_raw` and `wd_rst_req`. Uses PADDR and PWDATA bit 0, held stable by the requester, qualified by `o_reg_wr_en` | `reg_ld_strobe` (1) | `u_vlsit_wdt_csr`, APB | `u_vlsit_wdt_core` |
 | Masked status | function | Raw AND enable | None | `u_vlsit_wdt_csr` | `u_vlsit_wdt_csr` |
 | u_vlsit_wdt_apb_err | instance (`m_vlsit_wdt_apb_err`) | Address check | See M02 | APB | Reject merge |
 | u_vlsit_lib_sync_unlock | instance (`m_vlsit_lib_sync_rising_edge_async_reset_n`) | Synchronizes unlock to CLK-APB | 2 flip-flops | `i_unlock` | Reject merge |
@@ -77,7 +79,7 @@ This file narrows the [TOP specification](../VLSIT_WDT_HDS.md) to one module and
 | `o_prdata` | output | 32 | data | APB | 0 | Read data | parent |
 | `o_pready` | output | 1 | level | APB | 0 | Completion | parent |
 | `o_pslverr` | output | 1 | level | APB | 0 | Error | parent |
-| `i_unlock` | input | 1 | level | Asynchronous | 1 (unlocked), from the SYSREG reset value | Write unlock: 1 = unlocked, 0 = configuration locked. Driven through the wrapper pin `i_wdt_other_unlock` by the SYSREG of the integrating block (TOP 6.2) | both unlock synchronizers |
+| `i_unlock` | input | 1 | level | Asynchronous | 1 (unlocked), from the SYSREG reset value | Write unlock: 1 = unlocked, 0 = configuration locked. Driven through the wrapper pin `i_wdt_other_unlock` by the SYSREG of the integrating block (TOP 6.2); every WDT reset sets it to 1 (REQ-RESET-004) | both unlock synchronizers |
 | `o_int_wdog` | output | 1 | level | WDT | 0 | Interrupt | parent |
 | `o_wdogres` | output | 1 | level | WDT | 0 | Reset request, high until `i_rst_n_wdog` is asserted | parent |
 
@@ -108,6 +110,7 @@ None: the request state of the APB access is in the generated CSR.
 | MWF-05 | MFN-03 | Raw W1C strobe | [wf006_clear_interrupt](../figures/wf006_clear_interrupt.svg) |
 | MWF-06 | MFN-04 | Late interrupt enable | [wf005_first_timeout_irq](../figures/wf005_first_timeout_irq.svg) |
 | MWF-07 | MFN-01, MFN-02 | Reload while locked | [wf013_locked_reload](../figures/wf013_locked_reload.svg) |
+| MWF-08 | MFN-06 | Software clear of the reset request | [wf014_software_clear_request](../figures/wf014_software_clear_request.svg) |
 
 ## 9. Registers used
 
@@ -118,10 +121,11 @@ None: the request state of the APB access is in the generated CSR.
 | `wd_irq_raw.timeout` | w1c | A W1C commit creates the raw W1C strobe; input of the status |
 | `wd_irq_en.timeout` | rw | Mask of the status |
 | `wd_irq_sts.timeout` | ro | Driven by this module |
-| `wd_version.major`, `wd_version.minor` | ro | Constants 1 and 0 |
+| `wd_version.major`, `wd_version.minor` | ro | Constants 2 and 0 (REQ-CSR-005) |
 | `wd_dbg_stat.dbg_stat` | ro | Connected to `wd_cnt_ctrl.dbgen` |
 | `wd_dbg_stat.timeout_pending` | ro | Connected to the core `o_pending` |
 | `wd_dbg_stat.locked` | ro | Inverted unlock of the WDT-domain synchronizer |
+| `wd_rst_req.req` | w1c | Set by the core `o_rst_set`; a W1C commit creates the request W1C strobe |
 
 ## 10. PPA
 
@@ -136,7 +140,7 @@ Area estimate: 5 flip-flops outside the CSR and the core (4 synchronizer, 1 stro
 
 - Unlock changes during the ACCESS phase have no effect on the running transfer.
 - A locked configuration write and an address error give the same response; `wd_dbg_stat.locked` helps software to tell them apart.
-- W1C of `wd_irq_raw` and writes to `wd_cnt_rld` are accepted while locked.
+- W1C of `wd_irq_raw` and writes to `wd_cnt_rld` are accepted while locked; a W1C of `wd_rst_req` is not.
 - `wd_dbg_stat.locked` can differ from the value used by the reject merge for a few cycles after the pin changes.
 - Reads work while locked.
 - A write of 0 to `wd_irq_raw` creates no strobe.
@@ -150,6 +154,7 @@ Area estimate: 5 flip-flops outside the CSR and the core (4 synchronizer, 1 stro
 | MFN-01 | Simulation, formal | Every locked configuration write gives PSLVERR and changes no register; W1C and reload pass; TEST-010, TEST-020 |
 | MFN-02, MFN-03 | Formal | One strobe per commit; none for rejected writes |
 | MFN-05 | Simulation, CDC | TEST-021 |
+| MFN-06 | Formal | One strobe per accepted W1C of `wd_rst_req`; none while locked; TEST-025 |
 | PADDR, PWDATA at the event decode | CDC | Stable from SETUP to PREADY |
 
 ## 13. Open items

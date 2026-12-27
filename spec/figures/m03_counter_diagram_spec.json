@@ -10,8 +10,8 @@
     },
     {
       "key": "ev",
-      "line1": "Reload events",
-      "line2": "i_ld_write, i_service",
+      "line1": "Reload events: i_ld_write",
+      "line2": "i_service, i_rst_clr",
       "block_type": "port"
     },
     {

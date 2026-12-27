@@ -24,7 +24,7 @@ README này dẫn tới các tài liệu đặc tả chính và giải thích ch
 - [figures/wdt_top_diagram.drawio](figures/wdt_top_diagram.drawio) — Editable block or architecture diagram. / Sơ đồ khối hoặc kiến trúc có thể chỉnh sửa.
 - [figures/wdt_top_function_diagram.drawio](figures/wdt_top_function_diagram.drawio) — Editable block or architecture diagram. / Sơ đồ khối hoặc kiến trúc có thể chỉnh sửa.
 - [figures/wdt_core_diagram.drawio](figures/wdt_core_diagram.drawio) — Editable block or architecture diagram. / Sơ đồ khối hoặc kiến trúc có thể chỉnh sửa.
-- `figures/` contains 13 waveforms (JSON and SVG) and 6 block diagrams (draw.io, SVG and JSON data). / `figures/` có 13 waveform (JSON và SVG) và 6 sơ đồ khối (draw.io, SVG và dữ liệu JSON).
+- `figures/` contains 14 waveforms (JSON and SVG) and 6 block diagrams (draw.io, SVG and JSON data). / `figures/` có 14 waveform (JSON và SVG) và 6 sơ đồ khối (draw.io, SVG và dữ liệu JSON).
 
 ## Other important directories / Thư mục quan trọng khác
 

@@ -50,6 +50,6 @@
     ]
   ],
   "foot": {
-    "text": "The request is high in cycle 3 and o_wdt_rst rises in cycle 4. It has no fixed width: clearing WDT_EN in cycle 5 does not end it. The counter stays stopped at 0. The SoC asserts i_wdt_rst_n in cycle 10, which clears o_wdt_rst and all WDT state asynchronously. The time to the reset is not to scale."
+    "text": "The request is high in cycle 3 and o_wdt_rst rises in cycle 4. It has no fixed width: clearing WDT_EN in cycle 5 does not end it. The counter stays stopped at 0. The SoC asserts i_wdt_rst_n in cycle 10, which clears o_wdt_rst and all WDT state asynchronously. The time to the reset is not to scale. Software can also clear the request, see WF-014."
   }
 }
